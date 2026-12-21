@@ -800,3 +800,42 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible {
   html { scroll-behavior:auto; }
   .orbit,.core-card { animation:none!important; }
 }
+
+
+/* Subtle zoom on hover: restrained scale, paired with lift and glow */
+@media (hover:hover) and (pointer:fine) {
+  .expertise-card:hover {
+    transform: translateY(-7px) scale(1.035);
+  }
+  .work-item:hover {
+    transform: translateX(5px) scale(1.018);
+  }
+  .cert-card:hover,
+  .stat-card:hover {
+    transform: translateY(-6px) scale(1.025);
+  }
+  .hero-visual:hover {
+    transform: perspective(1000px) scale(1.012);
+  }
+  .expertise-card:hover .expertise-icon,
+  .cert-card:hover .cert-mark {
+    transform: scale(1.12);
+  }
+  .button-primary:hover,
+  .button-secondary:hover,
+  .nav-cta:hover {
+    transform: translateY(-2px) scale(1.035);
+  }
+}
+@media (hover:none) {
+  .expertise-card:hover,
+  .work-item:hover,
+  .cert-card:hover,
+  .stat-card:hover,
+  .hero-visual:hover,
+  .button-primary:hover,
+  .button-secondary:hover,
+  .nav-cta:hover {
+    transform: none;
+  }
+}
