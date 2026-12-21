@@ -16,4 +16,31 @@ root:{phase:'ROOT CAUSE ANALYSIS',title:'Separate the trigger from contributing 
 prevent:{phase:'PREVENT RECURRENCE',title:'Turn the incident into an engineering improvement.',copy:'Track corrective actions with owners and due dates. Add regression tests, actionable alerts, safer rollout checks, infrastructure fixes and runbook updates. Review whether the same failure mode exists elsewhere.',cmd:'terraform plan\\nkubectl diff -f ./manifests/\\ngit diff --check\\n# Add regression checks and alert validation',guard:'A postmortem is not complete until preventive actions are tracked and verified.'}
 };
 const incidentButtons=[...document.querySelectorAll('.incident-step')];function setIncident(key){const d=incidents[key];if(!d)return;incidentButtons.forEach(b=>b.classList.toggle('active',b.dataset.incident===key));document.querySelector('#incident-phase').textContent='PHASE '+String(incidentButtons.findIndex(b=>b.dataset.incident===key)+1).padStart(2,'0')+' / '+d.phase;document.querySelector('#incident-title').textContent=d.title;document.querySelector('#incident-copy').textContent=d.copy;document.querySelector('#incident-command').textContent=d.cmd;document.querySelector('#incident-guardrail').textContent=d.guard;}incidentButtons.forEach(b=>b.addEventListener('click',()=>setIncident(b.dataset.incident)));document.querySelector('#copy-command')?.addEventListener('click',async()=>{const text=document.querySelector('#incident-command').textContent;const button=document.querySelector('#copy-command');try{await navigator.clipboard.writeText(text);button.textContent='Copied';setTimeout(()=>button.textContent='Copy commands',1500)}catch{button.textContent='Select commands';}});
-const revealTargets=document.querySelectorAll('.section,.ecosystem-card,.security-card,.career-item,.credential');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});revealTargets.forEach(el=>{el.classList.add('reveal');io.observe(el)});}
+const revealTargets=[...document.querySelectorAll('.section,.ecosystem-card,.security-card,.career-item,.credential,.ops-principle,.architecture-shell')];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target);}
+  }),{threshold:.1,rootMargin:'0px 0px -35px 0px'});
+  revealTargets.forEach((el,index)=>{
+    el.classList.add('reveal');
+    const siblings=[...el.parentElement.children].filter(node=>node.matches('.ecosystem-card,.security-card,.credential,.career-item'));
+    const siblingIndex=siblings.indexOf(el);
+    if(siblingIndex>=0) el.style.setProperty('--reveal-delay',`${Math.min(siblingIndex*100,300)}ms`);
+    if(el.classList.contains('career-item') || el.classList.contains('section')) el.classList.add(index%2?'from-right':'from-left');
+    io.observe(el);
+  });
+}else{revealTargets.forEach(el=>el.classList.add('visible'));}
+
+// Subtle pointer tilt: disabled on touch devices and for reduced-motion users.
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.ecosystem-card,.security-card').forEach(card=>{
+    card.addEventListener('pointermove',event=>{
+      const rect=card.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      card.style.transform=`perspective(700px) rotateY(${x*4}deg) rotateX(${-y*4}deg) translateY(-5px)`;
+    });
+    card.addEventListener('pointerleave',()=>{card.style.transform='';});
+  });
+}
