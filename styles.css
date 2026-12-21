@@ -461,3 +461,47 @@ a:hover, button:hover { transform:translateY(-2px); }
   }
   .reveal-on-scroll { opacity:1;transform:none;filter:none; }
 }
+
+
+/* Reveal the azam.profile card only when visitors hover or focus the portrait. */
+.portrait-code-card {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(18px, 10px, 0) scale(.94);
+  transition:
+    opacity .38s ease,
+    transform .48s cubic-bezier(.2,.75,.2,1),
+    visibility .38s ease,
+    box-shadow .38s ease;
+  animation: none;
+}
+.hero-portrait-wrap:hover .portrait-code-card,
+.hero-portrait-wrap:focus-within .portrait-code-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  box-shadow: 0 22px 60px #0009, 0 0 32px #8475ff24;
+  animation: profileCardFloat 5s ease-in-out .45s infinite;
+}
+@keyframes profileCardFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+/* Touchscreens have no hover, so keep the profile card visible there. */
+@media (hover: none), (pointer: coarse) {
+  .portrait-code-card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-code-card,
+  .hero-portrait-wrap:hover .portrait-code-card {
+    animation: none;
+    transition: none;
+  }
+}
