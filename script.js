@@ -208,3 +208,32 @@ if (resumeLink) {
     counters.forEach((node) => counterObserver.observe(node));
   }
 })();
+
+
+// Fine-pointer ambience: cursor light and restrained magnetic button response.
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer:fine)").matches;
+  if (reduce || !finePointer) return;
+
+  let frame = 0;
+  window.addEventListener("pointermove", (event) => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      document.documentElement.style.setProperty("--cursor-x", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--cursor-y", `${event.clientY}px`);
+    });
+  }, { passive:true });
+
+  document.querySelectorAll(".button-primary,.nav-cta").forEach((button) => {
+    button.addEventListener("pointermove", (event) => {
+      const rect = button.getBoundingClientRect();
+      const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+      const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
+      button.style.transform = `translate(${dx * 4}px,${dy * 3}px)`;
+    });
+    button.addEventListener("pointerleave", () => {
+      button.style.transform = "";
+    });
+  });
+})();
