@@ -839,3 +839,70 @@ a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible {
     transform: none;
   }
 }
+
+
+/* Animated CI/CD delivery pipeline */
+.pipeline-shell {
+  position:relative;overflow:hidden;padding:24px clamp(16px,3vw,34px) 22px;
+  border:1px solid rgba(169,155,255,.2);border-radius:22px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(169,155,255,.11),transparent 55%),linear-gradient(145deg,rgba(20,22,39,.94),rgba(9,12,21,.97));
+  box-shadow:0 25px 80px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.04);
+}
+.pipeline-shell::before {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(169,155,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(169,155,255,.05) 1px,transparent 1px);
+  background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.pipeline-topbar,.pipeline-footer,.pipeline-caption {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pipeline-topbar {position:relative;z-index:2;padding-bottom:20px;border-bottom:1px solid rgba(185,178,230,.12);color:#b8b2d7;font:9px var(--mono);letter-spacing:.13em}
+.pipeline-topbar>div {display:flex;align-items:center;gap:10px}
+.pipeline-live-dot {width:7px;height:7px;border-radius:50%;background:#69e6d2;box-shadow:0 0 12px #69e6d2;animation:pipeline-blink 1.6s ease-in-out infinite}
+.pipeline-run-id {color:#777b98}
+.pipeline-track {position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:50px 0 32px}
+.pipeline-rail {position:absolute;top:76px;left:6.5%;right:6.5%;height:1px;background:linear-gradient(90deg,rgba(169,155,255,.25),rgba(105,230,210,.28));}
+.pipeline-rail::after {content:"";position:absolute;inset:-3px 0;background:linear-gradient(90deg,transparent,rgba(105,230,210,.18),transparent);filter:blur(4px)}
+.pipeline-packet {position:absolute;top:-2px;left:0;width:34px;height:5px;border-radius:10px;background:linear-gradient(90deg,transparent,#69e6d2,#b9adff,transparent);box-shadow:0 0 15px rgba(105,230,210,.9);animation:packet-travel 7s linear infinite}
+.pipeline-stage {position:relative;min-width:0;text-align:center;padding:0 5px 14px;border:1px solid rgba(185,178,230,.13);border-radius:14px;background:linear-gradient(160deg,rgba(28,29,49,.88),rgba(13,16,28,.9));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease;animation:stage-arrive .65s both;animation-delay:calc(var(--stage)*.12s)}
+.pipeline-stage::before {content:"";position:absolute;top:20px;left:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:#8e84c7;box-shadow:0 0 0 5px rgba(169,155,255,.09),0 0 14px rgba(169,155,255,.45);z-index:2}
+.pipeline-stage:hover {transform:translateY(-8px) scale(1.045);border-color:rgba(105,230,210,.5);box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 28px rgba(105,230,210,.09)}
+.stage-index {position:absolute;top:10px;left:11px;color:#777b98;font:8px var(--mono)}
+.stage-icon {display:grid;place-items:center;width:42px;height:42px;margin:27px auto 12px;border:1px solid rgba(169,155,255,.23);border-radius:12px;color:#b9adff;background:linear-gradient(145deg,rgba(169,155,255,.13),rgba(105,230,210,.06));font-size:20px;transition:transform .3s ease,color .3s ease,box-shadow .3s ease}
+.pipeline-stage:hover .stage-icon {transform:scale(1.13) rotate(-5deg);color:#69e6d2;box-shadow:0 0 22px rgba(105,230,210,.13)}
+.pipeline-stage h3 {margin:0 0 7px;color:#f1f0fa;font-size:13px;letter-spacing:-.02em}
+.pipeline-stage p {min-height:30px;margin:0;color:#a2a8bd;font-size:9px;line-height:1.5}
+.pipeline-stage small {display:block;min-height:24px;margin-top:5px;color:#777d9b;font-size:8px;line-height:1.4}
+.stage-state {display:inline-block;margin-top:10px;padding:5px 7px;border:1px solid rgba(105,230,210,.17);border-radius:99px;color:#69e6d2;background:rgba(105,230,210,.055);font:7px var(--mono);letter-spacing:.08em}
+.pipeline-footer {position:relative;z-index:1;padding-top:16px;border-top:1px solid rgba(185,178,230,.12)}
+.pipeline-progress {flex:1;height:2px;overflow:hidden;border-radius:4px;background:rgba(169,155,255,.12)}
+.pipeline-progress span {display:block;width:38%;height:100%;background:linear-gradient(90deg,#a99bff,#8acbff,#69e6d2);box-shadow:0 0 12px #69e6d2;animation:progress-flow 7s linear infinite}
+.pipeline-caption {flex:2;color:#8d91ad;font:8px var(--mono);letter-spacing:.08em}
+.pipeline-caption span:last-child {color:#69e6d2}
+.pipeline-replay {padding:8px 12px;border:1px solid rgba(169,155,255,.25);border-radius:99px;color:#c5baff;background:rgba(169,155,255,.06);font:9px var(--mono);cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.pipeline-replay:hover {transform:scale(1.06);border-color:rgba(105,230,210,.45);background:rgba(105,230,210,.08)}
+.pipeline-shell.is-replaying .pipeline-packet,.pipeline-shell.is-replaying .pipeline-progress span {animation:none}
+.pipeline-shell.is-replaying .pipeline-packet {animation:packet-travel 2.8s linear 1}
+.pipeline-shell.is-replaying .pipeline-progress span {animation:progress-flow 2.8s linear 1}
+.pipeline-shell.is-replaying .pipeline-stage {animation:stage-flash .48s both;animation-delay:calc(var(--stage)*.36s)}
+.pipeline-note {margin:13px 0 0;color:#777d98;font-size:10px;line-height:1.6}
+@keyframes packet-travel {from{left:0;opacity:0} 8%{opacity:1} 92%{opacity:1} to{left:calc(100% - 34px);opacity:0}}
+@keyframes progress-flow {from{width:0}to{width:100%}}
+@keyframes stage-arrive {from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stage-flash {0%{border-color:rgba(105,230,210,.7);box-shadow:0 0 25px rgba(105,230,210,.2)}100%{border-color:rgba(185,178,230,.13);box-shadow:none}}
+@keyframes pipeline-blink {50%{opacity:.35;box-shadow:0 0 3px #69e6d2}}
+@media(max-width:900px) {
+  .pipeline-track {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .pipeline-rail {display:none}
+}
+@media(max-width:560px) {
+  .pipeline-shell {padding:18px 14px}
+  .pipeline-track {grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 0;gap:10px}
+  .pipeline-stage {padding-bottom:12px}
+  .pipeline-stage p {min-height:0}
+  .pipeline-topbar {font-size:7px;letter-spacing:.07em}
+  .pipeline-run-id {font-size:7px}
+  .pipeline-footer {flex-wrap:wrap}
+  .pipeline-caption {order:3;flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce) {
+  .pipeline-live-dot,.pipeline-packet,.pipeline-progress span,.pipeline-stage {animation:none!important}
+}

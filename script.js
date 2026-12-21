@@ -237,3 +237,23 @@ if (resumeLink) {
     });
   });
 })();
+
+
+// CI/CD pipeline replay interaction.
+(() => {
+  const shell = document.querySelector(".pipeline-shell");
+  const replay = document.querySelector(".pipeline-replay");
+  if (!shell || !replay) return;
+  replay.addEventListener("click", () => {
+    shell.classList.remove("is-replaying");
+    void shell.offsetWidth;
+    shell.classList.add("is-replaying");
+    replay.textContent = "↻ Running flow…";
+    replay.disabled = true;
+    window.setTimeout(() => {
+      shell.classList.remove("is-replaying");
+      replay.textContent = "↻ Replay flow";
+      replay.disabled = false;
+    }, 3300);
+  });
+})();
