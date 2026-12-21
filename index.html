@@ -19,7 +19,7 @@
     <a class="brand" href="#home" aria-label="Azam Ansari home"><span class="brand-mark">AA</span><span>AZAM ANSARI</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Selected work</a><a href="#approach">Approach</a><a class="nav-cta" href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Selected work</a><a href="#pipeline">Architecture</a><a href="#troubleshooting">Operations</a><a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -54,13 +54,13 @@
     </section>
 
     <section class="trust-strip" aria-label="Core technology areas">
-      <span>GOOGLE CLOUD</span><span>KUBERNETES</span><span>TERRAFORM</span><span>GITLAB CI/CD</span><span>WIZ CNAPP</span><span>CYDERES</span><span>SENTINELONE</span>
+      <span>GOOGLE CLOUD</span><span>KUBERNETES</span><span>TERRAFORM</span><span>GITLAB CI/CD</span><span>WIZ CNAPP</span><span>CYDERES</span><span>SENTINELONE</span><span>SNOWFLAKE</span><span>DATAROBOT</span>
     </section>
 
     <section class="section about-section" id="about">
       <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2>Infrastructure should be <span class="muted">boring in production.</span></h2></div>
       <div class="about-grid">
-        <div class="about-copy"><p class="large-copy">My work sits at the intersection of cloud infrastructure, platform reliability and cloud security.</p><p>At Synechron, I support secure GCP infrastructure across 30+ projects and GKE platforms serving teams across AMER, EMEA and APAC. My work includes IAM governance, network controls, GKE upgrades, reusable Terraform modules, GitLab CI/CD security checks, centralized secrets management and production operations.</p><p>I have also worked with Wiz CNAPP, Cyderes and SentinelOne for cloud posture, vulnerability remediation and runtime protection. On the data-platform side, my experience includes Snowflake security using RBAC and RSA key authentication, alongside GCP Secret Manager for credential management.</p></div>
+        <div class="about-copy"><p class="large-copy">My work sits at the intersection of cloud infrastructure, platform reliability and cloud security.</p><p>At Synechron, I support secure GCP infrastructure across 30+ projects and GKE platforms serving teams across AMER, EMEA and APAC. My work includes IAM governance, network controls, GKE upgrades, reusable Terraform modules, GitLab CI/CD security checks, centralized secrets management and production operations. I have also worked with Cyderes security integrations and SentinelOne protection for Kubernetes workloads and endpoints.</p><p>I have also worked with Wiz CNAPP, Cyderes and SentinelOne for cloud posture, vulnerability remediation and runtime protection. On the data-platform side, I work with Snowflake access controls using RBAC and RSA key-pair authentication, and have exposure to DataRobot within the data and AI platform ecosystem. GCP Secret Manager supports centralized credential management.</p></div>
         <div class="stats-grid">
           <div class="stat-card"><strong data-count="7" data-suffix="+">7+</strong><span>Years across AWS, GCP<br>and DevSecOps</span></div>
           <div class="stat-card"><strong>30+</strong><span>GCP projects supported<br>across enterprise environments</span></div>
@@ -92,26 +92,63 @@
 
 
     <section class="section pipeline-section" id="pipeline">
-      <div class="section-heading"><p class="eyebrow">04 / DELIVERY AUTOMATION</p><h2>From commit to production.<br><span class="muted">A controlled path to release.</span></h2><p class="section-intro">An illustrative end-to-end CI/CD workflow showing how code moves through validation, security, artifact publishing and Kubernetes deployment.</p></div>
-      <div class="pipeline-shell">
-        <div class="pipeline-topbar"><div><span class="pipeline-live-dot"></span><span>GITLAB CI/CD · DELIVERY FLOW</span></div><span class="pipeline-run-id">PIPELINE / MAIN · #1048</span></div>
-        <div class="pipeline-track" aria-label="CI/CD pipeline stages">
-          <div class="pipeline-rail"><span class="pipeline-packet"></span></div>
-          <article class="pipeline-stage" style="--stage:0"><span class="stage-index">01</span><span class="stage-icon">⌘</span><h3>Commit</h3><p>Git push / merge request</p><small>Source control</small><span class="stage-state">SOURCE</span></article>
-          <article class="pipeline-stage" style="--stage:1"><span class="stage-index">02</span><span class="stage-icon">⚙</span><h3>Build</h3><p>Compile · dependencies</p><small>Docker build</small><span class="stage-state">BUILD</span></article>
-          <article class="pipeline-stage" style="--stage:2"><span class="stage-index">03</span><span class="stage-icon">✓</span><h3>Test</h3><p>Unit · integration tests</p><small>Quality gates</small><span class="stage-state">VALIDATE</span></article>
-          <article class="pipeline-stage" style="--stage:3"><span class="stage-index">04</span><span class="stage-icon">⬡</span><h3>Scan</h3><p>SAST · dependencies</p><small>Container / IaC scan</small><span class="stage-state">SECURITY</span></article>
-          <article class="pipeline-stage" style="--stage:4"><span class="stage-index">05</span><span class="stage-icon">▤</span><h3>Publish</h3><p>Versioned image</p><small>Artifact Registry</small><span class="stage-state">ARTIFACT</span></article>
-          <article class="pipeline-stage" style="--stage:5"><span class="stage-index">06</span><span class="stage-icon">⎈</span><h3>Deploy</h3><p>Helm / manifests</p><small>GKE rollout</small><span class="stage-state">RELEASE</span></article>
-          <article class="pipeline-stage" style="--stage:6"><span class="stage-index">07</span><span class="stage-icon">◉</span><h3>Observe</h3><p>Metrics · logs · alerts</p><small>Prometheus / Grafana</small><span class="stage-state">MONITOR</span></article>
+      <div class="section-heading"><p class="eyebrow">04 / PLATFORM DELIVERY LIFECYCLE</p><h2>One production system.<br><span class="muted">Code, cloud, security, data and operations.</span></h2><p class="section-intro">A production-oriented reference architecture that connects application delivery, infrastructure automation, security controls, Kubernetes runtime, data platforms and operational response. The animation illustrates the flow, not a live connection to company systems.</p></div>
+
+      <div class="architecture-shell">
+        <div class="architecture-topbar"><div><span class="pipeline-live-dot"></span><span>PRODUCTION PLATFORM · END-TO-END VIEW</span></div><span class="pipeline-run-id">REFERENCE ARCHITECTURE / 01</span></div>
+        <div class="architecture-lane-label"><span>01</span> DELIVERY & INFRASTRUCTURE CONTROL PLANE</div>
+        <div class="architecture-flow">
+          <article class="architecture-node" style="--node:0"><span class="node-symbol">⌘</span><b>GitLab</b><small>Commit · MR · review</small><em>Source</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node" style="--node:1"><span class="node-symbol">⚙</span><b>CI pipeline</b><small>Build · test · quality</small><em>Validate</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node" style="--node:2"><span class="node-symbol">⌁</span><b>Terraform</b><small>Plan · review · apply</small><em>Provision</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node security-node" style="--node:3"><span class="node-symbol">⬡</span><b>Security gates</b><small>Wiz · SAST · IaC scan</small><em>Protect</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node" style="--node:4"><span class="node-symbol">▤</span><b>Artifact Registry</b><small>Versioned image</small><em>Package</em></article>
         </div>
-        <div class="pipeline-footer"><div class="pipeline-progress"><span></span></div><div class="pipeline-caption"><span class="pipeline-status">AUTOMATED DELIVERY · QUALITY GATES ENABLED</span><span>GIT → GKE</span></div><button class="pipeline-replay" type="button" aria-label="Replay CI/CD pipeline animation">↻ Replay flow</button></div>
+
+        <div class="architecture-lane-label"><span>02</span> RUNTIME, SECURITY & OBSERVABILITY</div>
+        <div class="architecture-flow runtime-flow">
+          <article class="architecture-node" style="--node:5"><span class="node-symbol">⎈</span><b>GKE platform</b><small>Namespaces · workloads</small><em>Run</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node" style="--node:6"><span class="node-symbol">⇄</span><b>Service delivery</b><small>Helm · rollout · rollback</small><em>Release</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node security-node" style="--node:7"><span class="node-symbol">◈</span><b>Runtime security</b><small>SentinelOne · Cyderes</small><em>Detect</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node" style="--node:8"><span class="node-symbol">◉</span><b>Observability</b><small>Prometheus · Grafana · Catchpoint</small><em>Observe</em></article>
+          <i class="architecture-link"></i>
+          <article class="architecture-node" style="--node:9"><span class="node-symbol">⌁</span><b>Incident response</b><small>Alert · triage · RCA</small><em>Recover</em></article>
+        </div>
+
+        <div class="architecture-lane-label"><span>03</span> DATA & AI PLATFORM ECOSYSTEM</div>
+        <div class="data-platform-row">
+          <article class="data-platform-card"><span class="data-platform-icon">❄</span><div><b>Snowflake</b><small>RBAC · RSA key-pair authentication · secure access</small></div><span class="data-tag">DATA PLATFORM</span></article>
+          <article class="data-platform-card"><span class="data-platform-icon">◉</span><div><b>DataRobot</b><small>Data and AI platform ecosystem exposure</small></div><span class="data-tag">AI / ML</span></article>
+          <article class="data-platform-card"><span class="data-platform-icon">♢</span><div><b>GCP data services</b><small>Secret Manager · Cloud SQL · platform integrations</small></div><span class="data-tag">CLOUD SERVICES</span></article>
+        </div>
+
+        <div class="architecture-flowline"><span class="architecture-pulse"></span></div>
+        <div class="architecture-footer"><span>CONTINUOUS FEEDBACK: TELEMETRY → INCIDENT → RCA → IMPROVEMENT</span><button class="pipeline-replay" type="button" aria-label="Replay production architecture animation">↻ Replay flow</button></div>
       </div>
-      <p class="pipeline-note">Conceptual workflow for illustration. Actual stages, scanners, approvals and deployment policies vary by application and environment.</p>
+      <p class="pipeline-note">This is a portfolio-level representation of the technologies and responsibilities described in the profile. It is not a claim that every product is connected in one deployed pipeline or that DataRobot is part of the GKE release path.</p>
+    </section>
+
+    <section class="section troubleshooting-section" id="troubleshooting">
+      <div class="section-heading"><p class="eyebrow">05 / PRODUCTION OPERATIONS</p><h2>When production breaks.<br><span class="muted">Diagnose with evidence. Recover safely.</span></h2><p class="section-intro">A practical incident workflow across Kubernetes, applications, Linux, cloud infrastructure and security. The goal is to restore service first, then remove the root cause.</p></div>
+      <div class="incident-flow">
+        <article class="incident-step"><span class="incident-number">01</span><span class="incident-icon">!</span><h3>Detect & scope</h3><p>Confirm the alert, user impact, affected service, region and start time. Check dashboards, logs and recent changes.</p><small>Prometheus · Grafana · Catchpoint</small></article>
+        <article class="incident-step"><span class="incident-number">02</span><span class="incident-icon">⌕</span><h3>Triage the layer</h3><p>Separate application, pod, node, network, IAM, storage and dependency failures. Avoid restarting components before collecting evidence.</p><small>kubectl · Linux · cloud logs</small></article>
+        <article class="incident-step"><span class="incident-number">03</span><span class="incident-icon">⚒</span><h3>Mitigate safely</h3><p>Use a controlled rollback, scale-out, traffic shift or targeted remediation. Validate readiness and service health after each change.</p><small>Rollout · HPA · rollback · runbooks</small></article>
+        <article class="incident-step"><span class="incident-number">04</span><span class="incident-icon">⌁</span><h3>Find root cause</h3><p>Correlate deployment history, events, resource pressure, application traces and security findings. Distinguish trigger from contributing factors.</p><small>Events · logs · RCA · Wiz</small></article>
+        <article class="incident-step"><span class="incident-number">05</span><span class="incident-icon">✓</span><h3>Prevent recurrence</h3><p>Document the timeline, add alerts and tests, fix IaC or application defects, update runbooks and track corrective actions.</p><small>Terraform · CI/CD · postmortem</small></article>
+      </div>
+      <div class="troubleshoot-callout"><div><span class="eyebrow">OPERATING PRINCIPLE</span><h3>Stabilize first. Understand second. Automate the prevention.</h3><p>Production troubleshooting should be measurable, reversible and evidence-led. Every mitigation needs a validation step.</p></div><span class="troubleshoot-mark">SRE / OPS</span></div>
     </section>
 
     <section class="section experience-section" id="experience">
-      <div class="section-heading"><p class="eyebrow">05 / EXPERIENCE & CREDENTIALS</p><h2>Professional experience<br><span class="muted">and certifications.</span></h2></div>
+      <div class="section-heading"><p class="eyebrow">06 / EXPERIENCE & CREDENTIALS</p><h2>Professional experience<br><span class="muted">and certifications.</span></h2></div>
       <div class="timeline">
         <article class="timeline-item"><div class="timeline-date">AUG 2023 – PRESENT</div><div><h3>Senior Associate · Synechron</h3><p>Secure GCP infrastructure across 30+ projects; GKE cluster upgrades across AMER, EMEA and APAC; Wiz CNAPP and Cyderes integrations; SentinelOne deployment for Kubernetes workloads and endpoints; GitLab CI/CD security; reusable Terraform modules; Snowflake RBAC and RSA key authentication; GCP Secret Manager; and platform observability.</p></div></article>
         <article class="timeline-item"><div class="timeline-date">JUN 2019 – JUL 2023</div><div><h3>DevOps Engineer · Deepminds Infotech</h3><p>AWS infrastructure provisioning with Terraform; Jenkins CI/CD; Docker and Kubernetes application deployments; Prometheus, Grafana and CloudWatch monitoring; Bash automation; Kubernetes administration; production incident response and root cause analysis.</p></div></article>
@@ -124,7 +161,7 @@
     </section>
 
     <section class="section approach-section" id="approach">
-      <div class="section-heading"><p class="eyebrow">06 / HOW I WORK</p><h2>Calm operations.<br><span class="muted">Disciplined engineering.</span></h2></div>
+      <div class="section-heading"><p class="eyebrow">07 / HOW I WORK</p><h2>Calm operations.<br><span class="muted">Disciplined engineering.</span></h2></div>
       <div class="approach-grid">
         <div class="approach-step"><span>01</span><h3>Understand the system</h3><p>Trace dependencies, inspect telemetry and establish what changed before changing production.</p></div>
         <div class="approach-step"><span>02</span><h3>Automate the repeatable</h3><p>Prefer version-controlled configuration, peer review and reusable modules over manual drift.</p></div>
@@ -134,7 +171,7 @@
     </section>
 
     <section class="contact-section section" id="contact">
-      <div class="contact-panel"><div><p class="eyebrow">07 / CONTACT</p><h2>Let’s build and operate<br><span class="gradient-text">better platforms.</span></h2><p class="contact-copy">For DevOps, cloud platform, Kubernetes and DevSecOps opportunities, connect with me through LinkedIn or email.</p></div><div class="contact-actions">
+      <div class="contact-panel"><div><p class="eyebrow">08 / CONTACT</p><h2>Let’s build and operate<br><span class="gradient-text">better platforms.</span></h2><p class="contact-copy">For DevOps, cloud platform, Kubernetes and DevSecOps opportunities, connect with me through LinkedIn or email.</p></div><div class="contact-actions">
         <!-- Replace the placeholder links below with your real contact details before publishing. -->
         <a class="button button-primary" href="mailto:azam.ansari.ops@gmail.com">Email me <span>↗</span></a>
         <a class="button button-secondary" href="https://www.linkedin.com/in/ansariazam" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>

@@ -241,19 +241,24 @@ if (resumeLink) {
 
 // CI/CD pipeline replay interaction.
 (() => {
-  const shell = document.querySelector(".pipeline-shell");
-  const replay = document.querySelector(".pipeline-replay");
+  const shell = document.querySelector(".architecture-shell");
+  const replay = document.querySelector(".architecture-shell .pipeline-replay");
   if (!shell || !replay) return;
   replay.addEventListener("click", () => {
+    shell.querySelectorAll(".architecture-node").forEach((node) => {
+      node.style.animation = "none";
+      void node.offsetWidth;
+      node.style.animation = "";
+    });
     shell.classList.remove("is-replaying");
     void shell.offsetWidth;
     shell.classList.add("is-replaying");
-    replay.textContent = "↻ Running flow…";
+    replay.textContent = "↻ Replaying…";
     replay.disabled = true;
     window.setTimeout(() => {
       shell.classList.remove("is-replaying");
       replay.textContent = "↻ Replay flow";
       replay.disabled = false;
-    }, 3300);
+    }, 3600);
   });
 })();
