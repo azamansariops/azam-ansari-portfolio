@@ -44,3 +44,14 @@ if(!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matche
     card.addEventListener('pointerleave',()=>{card.style.transform='';});
   });
 }
+
+
+// Keep the top reading indicator synchronized with page scroll.
+const updatePageProgress = () => {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  document.documentElement.style.setProperty('--page-progress', progress);
+};
+updatePageProgress();
+window.addEventListener('scroll', updatePageProgress, { passive: true });
+window.addEventListener('resize', updatePageProgress);
