@@ -1,184 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Azam Ansari - Senior Associate DevOps Engineer specializing in GCP, GKE, Terraform, Kubernetes and DevSecOps.">
-  <meta property="og:title" content="Azam Ansari | DevOps & Cloud Platform Engineer">
-  <meta property="og:description" content="Cloud infrastructure, Kubernetes platforms, infrastructure as code and DevSecOps.">
-  <meta property="og:type" content="website">
-  <title>Azam Ansari | DevOps & Cloud Platform Engineer</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d17">
+<meta name="description" content="Azam Ansari | DevSecOps, Cloud Platform and Kubernetes Engineering">
+<meta property="og:title" content="Azam Ansari | Cloud & DevSecOps Engineer">
+<meta property="og:description" content="Secure cloud platforms, Kubernetes operations, infrastructure automation and production reliability.">
+<title>Azam Ansari | Cloud Platform & DevSecOps</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Azam Ansari home"><span class="brand-mark">AA</span><span>AZAM ANSARI</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Selected work</a><a href="#pipeline">Architecture</a><a href="#troubleshooting">Operations</a><a class="nav-cta" href="#contact">Contact</a>
-    </nav>
-  </header>
+<div class="ambient-grid"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+<header class="topbar"><a class="logo" href="#top"><span class="logo-symbol">A<span>/</span>A</span><span>AZAM ANSARI<small>DEVSECOPS ENGINEER</small></span></a>
+<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+<nav class="nav"><a href="#profile">Profile</a><a href="#architecture">Architecture</a><a href="#security">Security</a><a href="#operations">Operations</a><a href="#experience">Experience</a><a class="nav-contact" href="#contact">Contact ↗</a></nav></header>
+<main id="top">
+<section class="hero wrap">
+<div class="hero-main">
+<div class="availability"><i></i> CLOUD PLATFORM · DEVSECOPS · SRE</div>
+<p class="mono eyebrow">ENGINEERING PROFILE / 2026</p>
+<h1>Secure platforms.<br><span>Reliable production.</span></h1>
+<p class="hero-intro">I’m Azam Ansari. I build and operate cloud infrastructure with a focus on GCP, Kubernetes, infrastructure as code and cloud security. My work connects platform engineering with the operational discipline needed to keep production dependable.</p>
+<div class="hero-buttons"><a class="btn btn-primary" href="#architecture">Explore architecture <b>↘</b></a><a class="btn btn-quiet" href="#experience">View experience</a></div>
+<div class="hero-facts"><div><strong>7+</strong><span>YEARS EXPERIENCE</span></div><div><strong>30+</strong><span>GCP PROJECTS SUPPORTED</span></div><div><strong>AMER · EMEA · APAC</strong><span>PLATFORM OPERATIONS</span></div></div>
+</div>
+<div class="hero-console">
+<div class="console-head"><span><i></i><i></i><i></i></span><label>platform-overview.yaml</label><small>LIVE SYSTEM MAP</small></div>
+<div class="console-body">
+<div class="console-line"><span class="ln">01</span><span class="key">platform:</span> <span class="val">"GCP / GKE"</span></div>
+<div class="console-line"><span class="ln">02</span><span class="key">provisioning:</span> <span class="val">"Terraform + Terragrunt"</span></div>
+<div class="console-line"><span class="ln">03</span><span class="key">delivery:</span> <span class="val">"GitLab CI/CD"</span></div>
+<div class="console-line"><span class="ln">04</span><span class="key">cloud_security:</span> <span class="val">"Wiz / IAM / CNAPP"</span></div>
+<div class="console-line"><span class="ln">05</span><span class="key">runtime_security:</span> <span class="val">"SentinelOne / Cyderes"</span></div>
+<div class="console-line"><span class="ln">06</span><span class="key">observability:</span> <span class="val">"Prometheus / Grafana"</span></div>
+<div class="console-line"><span class="ln">07</span><span class="key">data_platform:</span> <span class="val">"Snowflake / DataRobot"</span></div>
+<div class="console-line"><span class="ln">08</span><span class="key">operating_model:</span> <span class="val success">"Automate · Secure · Operate"</span></div>
+<div class="console-status"><span class="pulse"></span> PLATFORM ENGINEERING FOCUS <span>●</span></div>
+</div>
+<div class="console-foot"><span>INFRASTRUCTURE AS CODE</span><span>LEAST PRIVILEGE</span><span>INCIDENT READINESS</span></div>
+</div>
+<div class="hero-scroll mono">SCROLL TO EXPLORE <span>↓</span></div>
+</section>
 
-  <main>
-    <section class="hero section" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> CLOUD · PLATFORM · DEVSECOPS</p>
-        <div class="experience-chip"><span class="chip-pulse"></span><strong>7+ YEARS</strong><span>ENGINEERING EXPERIENCE</span></div>
-        <h1>Building cloud platforms that are <span class="gradient-text">reliable, secure</span> and repeatable.</h1>
-        <p class="hero-lead">I’m Azam Ansari, a Senior Associate at Synechron with 7+ years of experience across AWS and GCP. I focus on secure cloud infrastructure, GKE platform operations, Terraform automation and DevSecOps.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="#contact">Get in touch</a>
-        </div>
-        <div class="hero-meta"><span>Based in India</span><span class="meta-separator"></span><span>Cloud & platform engineering</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Cloud platform engineering illustration">
-        <div class="visual-topline"><span>AZAM.ANSARI / SYSTEMS</span><span class="live-indicator"><i></i> AVAILABLE FOR CONNECTION</span></div>
-        <div class="hud-crosshair hud-crosshair-one"></div><div class="hud-crosshair hud-crosshair-two"></div>
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="core-card">
-          <div class="core-icon">⌘</div><p class="core-label">PLATFORM ENGINEERING / 001</p><h2>GCP <span>×</span> GKE</h2><p class="core-sub">Secure infrastructure. Reliable delivery. Production operations.</p>
-          <div class="core-status"><span></span> SYSTEMS ONLINE</div>
-        </div>
-        <div class="float-card float-one"><span class="float-icon purple">▦</span><span><b>Terraform</b><small>Infrastructure as code</small></span></div>
-        <div class="float-card float-two"><span class="float-icon blue">◇</span><span><b>Kubernetes</b><small>Container orchestration</small></span></div>
-        <div class="float-card float-three"><span class="float-icon green">✓</span><span><b>DevSecOps</b><small>Security posture</small></span></div>
-        <div class="visual-foot"><span>DESIGN</span><span>·</span><span>SECURE</span><span>·</span><span>OPERATE</span></div>
-        <div class="visual-coordinate">18°31' N&nbsp; 73°51' E</div>
-      </div>
-      <div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
-    </section>
+<section class="ticker" aria-label="Technology stack"><div>GOOGLE CLOUD <b>✳</b> GKE <b>✳</b> TERRAFORM <b>✳</b> GITLAB CI/CD <b>✳</b> WIZ CNAPP <b>✳</b> CYDERES <b>✳</b> SENTINELONE <b>✳</b> SNOWFLAKE <b>✳</b> DATAROBOT <b>✳</b> AWS <b>✳</b></div></section>
 
-    <section class="trust-strip" aria-label="Core technology areas">
-      <span>GOOGLE CLOUD</span><span>KUBERNETES</span><span>TERRAFORM</span><span>GITLAB CI/CD</span><span>WIZ CNAPP</span><span>CYDERES</span><span>SENTINELONE</span><span>SNOWFLAKE</span><span>DATAROBOT</span>
-    </section>
+<section class="section wrap" id="profile"><div class="section-label"><span>01</span><span>PROFILE</span></div><div class="profile-grid"><div><p class="mono section-kicker">WHAT I DO</p><h2>Engineering that connects <em>security, delivery and reliability.</em></h2></div><div class="profile-copy"><p>At Synechron, I support secure GCP infrastructure across 30+ projects and Kubernetes platforms used by teams across AMER, EMEA and APAC. My responsibilities include GKE lifecycle operations, IAM governance, network controls, reusable Terraform modules, GitLab CI/CD security checks and centralized secrets management.</p><p>I have worked with Wiz CNAPP for cloud posture and vulnerability remediation, Cyderes security integrations, and SentinelOne protection for Kubernetes workloads and endpoints. On the data-platform side, my experience includes Snowflake RBAC and RSA key-pair authentication, alongside exposure to DataRobot in a data and AI platform ecosystem.</p><p class="profile-principle"><span>MY OPERATING PRINCIPLE</span> Make infrastructure repeatable, security measurable and production changes reversible.</p></div></div></section>
 
-    <section class="section about-section" id="about">
-      <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2>Infrastructure should be <span class="muted">boring in production.</span></h2></div>
-      <div class="about-grid">
-        <div class="about-copy"><p class="large-copy">My work sits at the intersection of cloud infrastructure, platform reliability and cloud security.</p><p>At Synechron, I support secure GCP infrastructure across 30+ projects and GKE platforms serving teams across AMER, EMEA and APAC. My work includes IAM governance, network controls, GKE upgrades, reusable Terraform modules, GitLab CI/CD security checks, centralized secrets management and production operations. I have also worked with Cyderes security integrations and SentinelOne protection for Kubernetes workloads and endpoints.</p><p>I have also worked with Wiz CNAPP, Cyderes and SentinelOne for cloud posture, vulnerability remediation and runtime protection. On the data-platform side, I work with Snowflake access controls using RBAC and RSA key-pair authentication, and have exposure to DataRobot within the data and AI platform ecosystem. GCP Secret Manager supports centralized credential management.</p></div>
-        <div class="stats-grid">
-          <div class="stat-card"><strong data-count="7" data-suffix="+">7+</strong><span>Years across AWS, GCP<br>and DevSecOps</span></div>
-          <div class="stat-card"><strong>30+</strong><span>GCP projects supported<br>across enterprise environments</span></div>
-          <div class="stat-card stat-wide"><strong>~50%</strong><span>Reduction in critical and high-severity vulnerabilities reported during a Wiz-led remediation and improved infrastructure baselines, as stated in my resume.</span></div>
-        </div>
-      </div>
-    </section>
+<section class="section architecture-section" id="architecture"><div class="wrap"><div class="section-label"><span>02</span><span>REFERENCE ARCHITECTURE</span></div><div class="section-heading"><div><p class="mono section-kicker">FROM COMMIT TO PRODUCTION</p><h2>A platform delivery system,<br><em>not a collection of tools.</em></h2></div><p class="section-desc">An interactive view of the engineering domains I work across. Select a stage to inspect its purpose, controls and operational outputs.</p></div>
+<div class="architecture-shell">
+<div class="arch-top"><span><i></i> DELIVERY & PLATFORM CONTROL PLANE</span><span class="mono">FLOW / 01—04</span></div>
+<div class="pipeline" role="group" aria-label="Interactive production pipeline">
+<button class="pipe-node active" data-stage="source"><span class="pipe-num">01</span><span class="pipe-icon">⌘</span><b>Source</b><small>GitLab</small><i class="pipe-out"></i></button>
+<button class="pipe-node" data-stage="build"><span class="pipe-num">02</span><span class="pipe-icon">⌁</span><b>Build & validate</b><small>CI / quality</small><i class="pipe-out"></i></button>
+<button class="pipe-node" data-stage="iac"><span class="pipe-num">03</span><span class="pipe-icon">▤</span><b>Provision</b><small>Terraform</small><i class="pipe-out"></i></button>
+<button class="pipe-node" data-stage="secure"><span class="pipe-num">04</span><span class="pipe-icon">⬡</span><b>Security gates</b><small>Wiz / policy</small><i class="pipe-out"></i></button>
+<button class="pipe-node" data-stage="runtime"><span class="pipe-num">05</span><span class="pipe-icon">⎈</span><b>Run workloads</b><small>GKE / Helm</small><i class="pipe-out"></i></button>
+<button class="pipe-node" data-stage="observe"><span class="pipe-num">06</span><span class="pipe-icon">◉</span><b>Observe</b><small>Telemetry</small></button>
+</div>
+<div class="stage-detail" aria-live="polite"><div><span class="mono" id="stage-index">STAGE 01 / SOURCE</span><h3 id="stage-title">Version-controlled change</h3><p id="stage-copy">A change starts in GitLab. Branch controls, merge requests and peer review establish traceability before infrastructure or application changes move forward.</p></div><div class="detail-tags" id="stage-tags"><span>GitLab</span><span>Merge request</span><span>Code review</span></div></div>
+<div class="arch-bottom"><span class="mono">FEEDBACK LOOP</span><div class="feedback-line"><i></i><span>METRICS</span><b>→</b><span>ALERT</span><b>→</b><span>INCIDENT</span><b>→</b><span>RCA</span><b>→</b><span>IMPROVEMENT</span></div><button id="replay" class="replay">Replay flow ↻</button></div>
+</div>
+<div class="architecture-note">This is a portfolio reference architecture based on the technologies and responsibilities in my profile. It does not imply that every product is connected in one deployed pipeline.</div>
+<div class="ecosystem-grid"><article class="ecosystem-card"><span class="ecosystem-type">DATA PLATFORM</span><div class="ecosystem-logo snow">❄</div><h3>Snowflake</h3><p>Role-based access control, RSA key-pair authentication and secure platform access patterns.</p><div class="mini-tags"><span>RBAC</span><span>RSA AUTH</span><span>ACCESS CONTROL</span></div></article><article class="ecosystem-card"><span class="ecosystem-type">AI / ML ECOSYSTEM</span><div class="ecosystem-logo robot">◉</div><h3>DataRobot</h3><p>Exposure to the data and AI platform ecosystem, represented separately from the GKE application release path.</p><div class="mini-tags"><span>DATA PLATFORM</span><span>AI / ML</span><span>ECOSYSTEM</span></div></article><article class="ecosystem-card"><span class="ecosystem-type">CLOUD FOUNDATION</span><div class="ecosystem-logo gcp">✳</div><h3>GCP services</h3><p>GKE, Secret Manager, Cloud SQL and cloud infrastructure controls supporting platform workloads.</p><div class="mini-tags"><span>GKE</span><span>SECRET MANAGER</span><span>CLOUD SQL</span></div></article></div>
+</div></section>
 
-    <section class="section expertise-section" id="expertise">
-      <div class="section-heading"><p class="eyebrow">02 / EXPERTISE</p><h2>Tools are useful.<br><span class="muted">Systems thinking matters more.</span></h2></div>
-      <div class="expertise-grid">
-        <article class="expertise-card"><div class="card-index">01</div><div class="expertise-icon">☁</div><h3>Cloud & infrastructure</h3><p>Designing and operating cloud foundations with a focus on secure networking, identity, availability and maintainability.</p><div class="tag-list"><span>GCP</span><span>AWS</span><span>VPC</span><span>IAM</span><span>GKE</span><span>Cloud DNS</span></div></article>
-        <article class="expertise-card"><div class="card-index">02</div><div class="expertise-icon">⌘</div><h3>Containers & orchestration</h3><p>Supporting Kubernetes workloads, deployment patterns, cluster operations and application delivery.</p><div class="tag-list"><span>Kubernetes</span><span>Docker</span><span>Helm</span><span>GKE</span><span>YAML</span></div></article>
-        <article class="expertise-card"><div class="card-index">03</div><div class="expertise-icon">⌁</div><h3>Infrastructure as code</h3><p>Building reusable infrastructure patterns that reduce configuration drift and make changes reviewable.</p><div class="tag-list"><span>Terraform</span><span>Terragrunt</span><span>Modules</span><span>Ansible</span></div></article>
-        <article class="expertise-card"><div class="card-index">04</div><div class="expertise-icon">⇧</div><h3>CI/CD & automation</h3><p>Automating build, validation and deployment workflows with traceability and repeatable release processes.</p><div class="tag-list"><span>GitLab CI/CD</span><span>Jenkins</span><span>Git</span><span>Bash</span><span>Python</span></div></article>
-        <article class="expertise-card"><div class="card-index">05</div><div class="expertise-icon">⬡</div><h3>Security engineering</h3><p>Improving cloud security posture by identifying exposure, prioritizing remediation and strengthening baselines.</p><div class="tag-list"><span>Wiz CNAPP</span><span>CSPM</span><span>Vulnerability management</span><span>IAM</span></div></article>
-        <article class="expertise-card"><div class="card-index">06</div><div class="expertise-icon">◷</div><h3>Observability & operations</h3><p>Using metrics, logs, alerts and disciplined incident response to improve service health and recovery.</p><div class="tag-list"><span>Prometheus</span><span>Grafana</span><span>Catchpoint</span><span>Splunk</span><span>Linux</span></div></article>
-      </div>
-    </section>
+<section class="section wrap" id="security"><div class="section-label"><span>03</span><span>CLOUD & WORKLOAD SECURITY</span></div><div class="section-heading"><div><p class="mono section-kicker">DEFENSE IN DEPTH</p><h2>Security built into<br><em>the operating model.</em></h2></div><p class="section-desc">Different tools address different control layers. The value comes from prioritizing findings, assigning ownership and verifying remediation.</p></div>
+<div class="security-grid">
+<article class="security-card wiz"><div class="security-head"><span class="security-mark">W</span><span class="mono">CLOUD POSTURE / CNAPP</span></div><h3>Wiz</h3><p>Cloud security posture and workload risk visibility. Focused remediation and stronger infrastructure baselines contributed to a reported reduction of up to 50% in critical and high-severity vulnerabilities.</p><div class="security-flow"><span>DISCOVER</span><b>→</b><span>PRIORITIZE</span><b>→</b><span>REMEDIATE</span></div></article>
+<article class="security-card cyderes"><div class="security-head"><span class="security-mark">C</span><span class="mono">SECURITY INTEGRATION</span></div><h3>Cyderes</h3><p>Security integration within the wider cloud operations environment, supporting security visibility and coordinated response workflows.</p><div class="security-flow"><span>INTEGRATE</span><b>→</b><span>CONTEXTUALIZE</span><b>→</b><span>RESPOND</span></div></article>
+<article class="security-card sentinel"><div class="security-head"><span class="security-mark">S</span><span class="mono">WORKLOAD PROTECTION</span></div><h3>SentinelOne</h3><p>Protection for Kubernetes workloads and endpoints as part of a layered security approach across runtime and infrastructure environments.</p><div class="security-flow"><span>PROTECT</span><b>→</b><span>DETECT</span><b>→</b><span>INVESTIGATE</span></div></article>
+</div></section>
 
-    <section class="section work-section" id="work">
-      <div class="section-heading"><p class="eyebrow">03 / SELECTED WORK</p><h2>Engineering outcomes,<br><span class="muted">not just tool lists.</span></h2><p class="section-intro">A few representative areas from my cloud and platform engineering work. Details are intentionally generalized and exclude internal or confidential information.</p></div>
-      <div class="work-list">
-        <article class="work-item"><div class="work-number">01</div><div class="work-content"><div class="work-kicker">CLOUD SECURITY · GCP</div><h3>Wiz CNAPP cloud security hardening</h3><p>Implemented Wiz CNAPP capabilities across GCP environments to improve visibility into misconfigurations, vulnerabilities and identity risks. Worked on high-risk remediation including over-permissive IAM roles, exposed resources and misconfigured storage, and strengthened Kubernetes workload access controls.</p><div class="work-outcome"><strong>~30–50%</strong><span>reduction in critical and high-severity vulnerabilities, as reported in the resume</span></div><div class="tag-list"><span>Wiz CNAPP</span><span>CSPM</span><span>CWPP</span><span>IAM</span><span>GCP</span></div></div><div class="work-arrow">↗</div></article>
-        <article class="work-item"><div class="work-number">02</div><div class="work-content"><div class="work-kicker">PLATFORM ENGINEERING · GKE</div><h3>Multi-region GKE platform operations</h3><p>Supported GKE platforms across AMER, EMEA and APAC, including production cluster upgrades with near-zero downtime. Standardized infrastructure provisioning through reusable Terraform modules and improved secrets handling with GCP Secret Manager.</p><div class="work-outcome"><strong>30+ projects</strong><span>GCP infrastructure supported with IAM, network and secrets controls</span></div><div class="tag-list"><span>GKE</span><span>Kubernetes</span><span>Terraform</span><span>GitLab CI/CD</span><span>Secret Manager</span></div></div><div class="work-arrow">↗</div></article>
-        <article class="work-item"><div class="work-number">03</div><div class="work-content"><div class="work-kicker">CLOUD MODERNIZATION · AWS</div><h3>Infrastructure automation and microservices</h3><p>At Deepminds Infotech, provisioned AWS infrastructure with Terraform, built Jenkins delivery pipelines and containerized applications using Docker and Kubernetes. Contributed to monolith-to-microservices modernization and production monitoring with Prometheus, Grafana and CloudWatch.</p><div class="work-outcome"><strong>~40%</strong><span>reduction in manual infrastructure provisioning effort</span></div><div class="tag-list"><span>AWS</span><span>Terraform</span><span>Jenkins</span><span>Docker</span><span>Kubernetes</span></div></div><div class="work-arrow">↗</div></article>
-      </div>
-    </section>
+<section class="section ops-section" id="operations"><div class="wrap"><div class="section-label"><span>04</span><span>PRODUCTION OPERATIONS</span></div><div class="section-heading"><div><p class="mono section-kicker">INCIDENT RESPONSE WORKFLOW</p><h2>Production issue?<br><em>Follow the evidence.</em></h2></div><p class="section-desc">A realistic incident lifecycle across application, Kubernetes, Linux, cloud networking and security. Restore service safely, then eliminate the cause.</p></div>
+<div class="incident-board"><div class="incident-rail"><span class="rail-label mono">INCIDENT LIFECYCLE</span><div class="incident-steps">
+<button class="incident-step active" data-incident="detect"><span>01</span><b>Detect & scope</b><small>Impact · alert · timeline</small></button>
+<button class="incident-step" data-incident="triage"><span>02</span><b>Technical triage</b><small>App · pod · node · network</small></button>
+<button class="incident-step" data-incident="mitigate"><span>03</span><b>Mitigate safely</b><small>Rollback · scale · failover</small></button>
+<button class="incident-step" data-incident="root"><span>04</span><b>Root cause</b><small>Evidence · correlation · RCA</small></button>
+<button class="incident-step" data-incident="prevent"><span>05</span><b>Prevent recurrence</b><small>Fix · test · alert · runbook</small></button>
+</div></div><div class="incident-detail"><div class="incident-detail-top"><span class="mono" id="incident-phase">PHASE 01 / DETECTION</span><span class="incident-live"><i></i> PRODUCTION RESPONSE</span></div><h3 id="incident-title">Establish impact before touching the system.</h3><p id="incident-copy">Confirm the alert, affected service, region, customer impact and start time. Compare service-level indicators with recent deployments and infrastructure changes.</p><div class="command-box"><div><span class="mono">FIRST CHECKS</span><button id="copy-command" aria-label="Copy commands">Copy commands</button></div><code id="incident-command">kubectl get pods -A<br>kubectl get events -A --sort-by=.lastTimestamp<br>kubectl top nodes</code></div><p class="incident-guardrail"><b>Guardrail:</b> <span id="incident-guardrail">Do not restart pods blindly. Preserve evidence and establish scope first.</span></p></div></div>
+<div class="ops-principle"><span class="mono">SRE OPERATING PRINCIPLE</span><strong>Stabilize first. Understand second. Automate the prevention.</strong><span>Every mitigation should have an owner, a rollback path and a validation step.</span></div>
+</div></section>
 
+<section class="section wrap" id="experience"><div class="section-label"><span>05</span><span>EXPERIENCE & CREDENTIALS</span></div><div class="section-heading"><div><p class="mono section-kicker">CAREER TIMELINE</p><h2>Hands-on platform work.<br><em>Enterprise operating context.</em></h2></div></div>
+<div class="career"><article class="career-item"><div class="career-date mono">AUG 2023 — PRESENT</div><div class="career-body"><div class="career-title"><h3>Senior Associate</h3><span>SYNECHRON</span></div><p>Secure GCP infrastructure across 30+ projects; GKE cluster lifecycle and upgrades across AMER, EMEA and APAC; IAM governance and network controls; Wiz CNAPP remediation; Cyderes integrations; SentinelOne workload and endpoint protection; GitLab CI/CD security checks; reusable Terraform modules; Snowflake RBAC and RSA authentication; and centralized secrets management.</p><div class="career-tags"><span>GCP</span><span>GKE</span><span>TERRAFORM</span><span>WIZ</span><span>CYDERES</span><span>SENTINELONE</span><span>SNOWFLAKE</span></div></div></article>
+<article class="career-item"><div class="career-date mono">JUN 2019 — JUL 2023</div><div class="career-body"><div class="career-title"><h3>DevOps Engineer</h3><span>DEEPMINDS INFOTECH</span></div><p>AWS infrastructure provisioning with Terraform; Jenkins CI/CD pipelines; Docker and Kubernetes deployments; Prometheus, Grafana and CloudWatch monitoring; Bash automation; Kubernetes administration; production incident response and root cause analysis.</p><div class="career-tags"><span>AWS</span><span>TERRAFORM</span><span>JENKINS</span><span>DOCKER</span><span>KUBERNETES</span><span>PROMETHEUS</span></div></div></article></div>
+<div class="credentials"><div class="credential"><span class="credential-icon">AWS</span><div><b>AWS Certified Solutions Architect – Professional</b><small>Listed validity: December 2027</small></div></div><div class="credential"><span class="credential-icon">GCP</span><div><b>Google Cloud Associate Cloud Engineer</b><small>Listed validity: July 2027</small></div></div><div class="credential education"><span class="credential-icon">BSc</span><div><b>Bachelor of Science · Shivaji University</b><small>Maharashtra, India</small></div></div></div></section>
 
-    <section class="section pipeline-section" id="pipeline">
-      <div class="section-heading"><p class="eyebrow">04 / PLATFORM DELIVERY LIFECYCLE</p><h2>One production system.<br><span class="muted">Code, cloud, security, data and operations.</span></h2><p class="section-intro">A production-oriented reference architecture that connects application delivery, infrastructure automation, security controls, Kubernetes runtime, data platforms and operational response. The animation illustrates the flow, not a live connection to company systems.</p></div>
+<section class="section wrap skill-section"><div class="section-label"><span>06</span><span>TECHNICAL TOOLKIT</span></div><div class="skill-groups"><div><h3>Cloud & platform</h3><p>GCP · GKE · AWS · VPC · IAM · Cloud SQL · Secret Manager · Kubernetes · Docker · Helm</p></div><div><h3>Infrastructure & delivery</h3><p>Terraform · Terragrunt · Ansible · GitLab CI/CD · Jenkins · Git · Bash · Python</p></div><div><h3>Security & observability</h3><p>Wiz CNAPP · Cyderes · SentinelOne · Prometheus · Grafana · Catchpoint · CloudWatch · Splunk</p></div><div><h3>Data & AI ecosystem</h3><p>Snowflake RBAC · RSA key authentication · DataRobot ecosystem exposure · PostgreSQL · BigQuery</p></div></div></section>
 
-      <div class="architecture-shell">
-        <div class="architecture-topbar"><div><span class="pipeline-live-dot"></span><span>PRODUCTION PLATFORM · END-TO-END VIEW</span></div><span class="pipeline-run-id">REFERENCE ARCHITECTURE / 01</span></div>
-        <div class="architecture-lane-label"><span>01</span> DELIVERY & INFRASTRUCTURE CONTROL PLANE</div>
-        <div class="architecture-flow">
-          <article class="architecture-node" style="--node:0"><span class="node-symbol">⌘</span><b>GitLab</b><small>Commit · MR · review</small><em>Source</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node" style="--node:1"><span class="node-symbol">⚙</span><b>CI pipeline</b><small>Build · test · quality</small><em>Validate</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node" style="--node:2"><span class="node-symbol">⌁</span><b>Terraform</b><small>Plan · review · apply</small><em>Provision</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node security-node" style="--node:3"><span class="node-symbol">⬡</span><b>Security gates</b><small>Wiz · SAST · IaC scan</small><em>Protect</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node" style="--node:4"><span class="node-symbol">▤</span><b>Artifact Registry</b><small>Versioned image</small><em>Package</em></article>
-        </div>
-
-        <div class="architecture-lane-label"><span>02</span> RUNTIME, SECURITY & OBSERVABILITY</div>
-        <div class="architecture-flow runtime-flow">
-          <article class="architecture-node" style="--node:5"><span class="node-symbol">⎈</span><b>GKE platform</b><small>Namespaces · workloads</small><em>Run</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node" style="--node:6"><span class="node-symbol">⇄</span><b>Service delivery</b><small>Helm · rollout · rollback</small><em>Release</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node security-node" style="--node:7"><span class="node-symbol">◈</span><b>Runtime security</b><small>SentinelOne · Cyderes</small><em>Detect</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node" style="--node:8"><span class="node-symbol">◉</span><b>Observability</b><small>Prometheus · Grafana · Catchpoint</small><em>Observe</em></article>
-          <i class="architecture-link"></i>
-          <article class="architecture-node" style="--node:9"><span class="node-symbol">⌁</span><b>Incident response</b><small>Alert · triage · RCA</small><em>Recover</em></article>
-        </div>
-
-        <div class="architecture-lane-label"><span>03</span> DATA & AI PLATFORM ECOSYSTEM</div>
-        <div class="data-platform-row">
-          <article class="data-platform-card"><span class="data-platform-icon">❄</span><div><b>Snowflake</b><small>RBAC · RSA key-pair authentication · secure access</small></div><span class="data-tag">DATA PLATFORM</span></article>
-          <article class="data-platform-card"><span class="data-platform-icon">◉</span><div><b>DataRobot</b><small>Data and AI platform ecosystem exposure</small></div><span class="data-tag">AI / ML</span></article>
-          <article class="data-platform-card"><span class="data-platform-icon">♢</span><div><b>GCP data services</b><small>Secret Manager · Cloud SQL · platform integrations</small></div><span class="data-tag">CLOUD SERVICES</span></article>
-        </div>
-
-        <div class="architecture-flowline"><span class="architecture-pulse"></span></div>
-        <div class="architecture-footer"><span>CONTINUOUS FEEDBACK: TELEMETRY → INCIDENT → RCA → IMPROVEMENT</span><button class="pipeline-replay" type="button" aria-label="Replay production architecture animation">↻ Replay flow</button></div>
-      </div>
-      <p class="pipeline-note">This is a portfolio-level representation of the technologies and responsibilities described in the profile. It is not a claim that every product is connected in one deployed pipeline or that DataRobot is part of the GKE release path.</p>
-    </section>
-
-    <section class="section troubleshooting-section" id="troubleshooting">
-      <div class="section-heading"><p class="eyebrow">05 / PRODUCTION OPERATIONS</p><h2>When production breaks.<br><span class="muted">Diagnose with evidence. Recover safely.</span></h2><p class="section-intro">A practical incident workflow across Kubernetes, applications, Linux, cloud infrastructure and security. The goal is to restore service first, then remove the root cause.</p></div>
-      <div class="incident-flow">
-        <article class="incident-step"><span class="incident-number">01</span><span class="incident-icon">!</span><h3>Detect & scope</h3><p>Confirm the alert, user impact, affected service, region and start time. Check dashboards, logs and recent changes.</p><small>Prometheus · Grafana · Catchpoint</small></article>
-        <article class="incident-step"><span class="incident-number">02</span><span class="incident-icon">⌕</span><h3>Triage the layer</h3><p>Separate application, pod, node, network, IAM, storage and dependency failures. Avoid restarting components before collecting evidence.</p><small>kubectl · Linux · cloud logs</small></article>
-        <article class="incident-step"><span class="incident-number">03</span><span class="incident-icon">⚒</span><h3>Mitigate safely</h3><p>Use a controlled rollback, scale-out, traffic shift or targeted remediation. Validate readiness and service health after each change.</p><small>Rollout · HPA · rollback · runbooks</small></article>
-        <article class="incident-step"><span class="incident-number">04</span><span class="incident-icon">⌁</span><h3>Find root cause</h3><p>Correlate deployment history, events, resource pressure, application traces and security findings. Distinguish trigger from contributing factors.</p><small>Events · logs · RCA · Wiz</small></article>
-        <article class="incident-step"><span class="incident-number">05</span><span class="incident-icon">✓</span><h3>Prevent recurrence</h3><p>Document the timeline, add alerts and tests, fix IaC or application defects, update runbooks and track corrective actions.</p><small>Terraform · CI/CD · postmortem</small></article>
-      </div>
-      <div class="troubleshoot-callout"><div><span class="eyebrow">OPERATING PRINCIPLE</span><h3>Stabilize first. Understand second. Automate the prevention.</h3><p>Production troubleshooting should be measurable, reversible and evidence-led. Every mitigation needs a validation step.</p></div><span class="troubleshoot-mark">SRE / OPS</span></div>
-    </section>
-
-    <section class="section experience-section" id="experience">
-      <div class="section-heading"><p class="eyebrow">06 / EXPERIENCE & CREDENTIALS</p><h2>Professional experience<br><span class="muted">and certifications.</span></h2></div>
-      <div class="timeline">
-        <article class="timeline-item"><div class="timeline-date">AUG 2023 – PRESENT</div><div><h3>Senior Associate · Synechron</h3><p>Secure GCP infrastructure across 30+ projects; GKE cluster upgrades across AMER, EMEA and APAC; Wiz CNAPP and Cyderes integrations; SentinelOne deployment for Kubernetes workloads and endpoints; GitLab CI/CD security; reusable Terraform modules; Snowflake RBAC and RSA key authentication; GCP Secret Manager; and platform observability.</p></div></article>
-        <article class="timeline-item"><div class="timeline-date">JUN 2019 – JUL 2023</div><div><h3>DevOps Engineer · Deepminds Infotech</h3><p>AWS infrastructure provisioning with Terraform; Jenkins CI/CD; Docker and Kubernetes application deployments; Prometheus, Grafana and CloudWatch monitoring; Bash automation; Kubernetes administration; production incident response and root cause analysis.</p></div></article>
-      </div>
-      <div class="certification-grid">
-        <div class="cert-card"><span class="cert-mark">AWS</span><div><h3>AWS Certified Solutions Architect – Professional</h3><p>Valid through December 2027, as listed on the resume.</p></div></div>
-        <div class="cert-card"><span class="cert-mark">GCP</span><div><h3>Google Cloud Associate Cloud Engineer</h3><p>Valid through July 2027, as listed on the resume.</p></div></div>
-      </div>
-      <div class="education-line"><span>EDUCATION</span><strong>Bachelor of Science (B.Sc.) · Shivaji University, Maharashtra</strong></div>
-    </section>
-
-    <section class="section approach-section" id="approach">
-      <div class="section-heading"><p class="eyebrow">07 / HOW I WORK</p><h2>Calm operations.<br><span class="muted">Disciplined engineering.</span></h2></div>
-      <div class="approach-grid">
-        <div class="approach-step"><span>01</span><h3>Understand the system</h3><p>Trace dependencies, inspect telemetry and establish what changed before changing production.</p></div>
-        <div class="approach-step"><span>02</span><h3>Automate the repeatable</h3><p>Prefer version-controlled configuration, peer review and reusable modules over manual drift.</p></div>
-        <div class="approach-step"><span>03</span><h3>Build security in</h3><p>Apply least privilege, secure defaults and risk-based remediation as part of normal delivery.</p></div>
-        <div class="approach-step"><span>04</span><h3>Learn from incidents</h3><p>Turn incidents into clear root causes, useful runbooks and measurable preventive actions.</p></div>
-      </div>
-    </section>
-
-    <section class="contact-section section" id="contact">
-      <div class="contact-panel"><div><p class="eyebrow">08 / CONTACT</p><h2>Let’s build and operate<br><span class="gradient-text">better platforms.</span></h2><p class="contact-copy">For DevOps, cloud platform, Kubernetes and DevSecOps opportunities, connect with me through LinkedIn or email.</p></div><div class="contact-actions">
-        <!-- Replace the placeholder links below with your real contact details before publishing. -->
-        <a class="button button-primary" href="mailto:azam.ansari.ops@gmail.com">Email me <span>↗</span></a>
-        <a class="button button-secondary" href="https://www.linkedin.com/in/ansariazam" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
-        <a class="text-link" href="tel:+918055884442">+91 80558 84442</a><a class="text-link" href="mailto:azam.ansari.ops@gmail.com">azam.ansari.ops@gmail.com</a>
-      </div></div>
-    </section>
-  </main>
-  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">AA</span><span>AZAM ANSARI</span></a><span>Designed for clarity. Built for the web.</span><a href="#home">Back to top ↑</a><span class="copyright">© <span id="year"></span> Azam Ansari</span></footer>
-</body>
-</html>
+<section class="contact-section" id="contact"><div class="wrap contact-inner"><div><p class="mono section-kicker">LET’S CONNECT</p><h2>Build systems that<br><em>work in production.</em></h2><p>Open to conversations around DevSecOps, cloud platform engineering, Kubernetes and cloud security roles.</p></div><div class="contact-links"><a class="btn btn-primary" href="mailto:azam.ansari.ops@gmail.com">Email Azam ↗</a><a href="https://www.linkedin.com/in/ansariazam" target="_blank" rel="noopener">LinkedIn ↗</a><a href="tel:+918055884442">+91 80558 84442</a><span>azam.ansari.ops@gmail.com</span></div></div></section>
+</main>
+<footer class="footer wrap"><a class="logo" href="#top"><span class="logo-symbol">A<span>/</span>A</span><span>AZAM ANSARI<small>DEVSECOPS ENGINEER</small></span></a><span>Designed around real engineering work.</span><span>© <span id="year"></span> Azam Ansari</span></footer>
+</body></html>
