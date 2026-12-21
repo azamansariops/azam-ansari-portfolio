@@ -55,3 +55,78 @@ const updatePageProgress = () => {
 updatePageProgress();
 window.addEventListener('scroll', updatePageProgress, { passive: true });
 window.addEventListener('resize', updatePageProgress);
+
+
+/* Scroll storytelling: reveal content progressively as visitors move down the page. */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll(
+    'main section, .hero-main, .hero-portrait-wrap, .hero-facts, .architecture-shell, ' +
+    '.pipe-node, .ecosystem-card, .security-card, .career-card, .credential-card, ' +
+    '.skill-group, .incident-board, .incident-step, .contact-card, .contact-panel'
+  );
+
+  revealTargets.forEach((el, index) => {
+    el.classList.add('reveal-on-scroll');
+    if (el.matches('.hero-main')) el.classList.add('reveal-left');
+    if (el.matches('.hero-portrait-wrap')) el.classList.add('reveal-right');
+    if (el.matches('.pipe-node, .ecosystem-card, .security-card, .skill-group, .incident-step')) {
+      el.classList.add('reveal-scale');
+    }
+    el.style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 75}ms`);
+  });
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
+
+  // Pointer-following ambient light on desktop.
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let pointerFrame = 0;
+    window.addEventListener('pointermove', event => {
+      if (pointerFrame) return;
+      pointerFrame = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
+        document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
+        pointerFrame = 0;
+      });
+    }, { passive: true });
+
+    // Subtle 3D card tilt, reset cleanly when the pointer leaves.
+    document.querySelectorAll(
+      '.ecosystem-card, .security-card, .career-card, .credential-card, .contact-card, .architecture-shell, .incident-board'
+    ).forEach(card => {
+      card.classList.add('tilt-card');
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const rotateY = (x - .5) * 4;
+        const rotateX = (.5 - y) * 4;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+
+    // Small magnetic response for primary calls to action.
+    document.querySelectorAll('.btn-primary, .nav-contact').forEach(button => {
+      button.addEventListener('pointermove', event => {
+        const rect = button.getBoundingClientRect();
+        const dx = (event.clientX - rect.left - rect.width / 2) * .07;
+        const dy = (event.clientY - rect.top - rect.height / 2) * .10;
+        button.style.translate = `${dx}px ${dy}px`;
+      });
+      button.addEventListener('pointerleave', () => { button.style.translate = ''; });
+    });
+  }
+})();
