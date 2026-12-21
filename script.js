@@ -156,3 +156,55 @@ if (resumeLink) {
     if (event.key === "Escape") closeDetails();
   });
 })();
+
+
+// Cinematic pointer response, magnetic controls, and number count-up.
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const visual = document.querySelector(".hero-visual");
+  if (visual && !reduce && window.matchMedia("(pointer:fine)").matches) {
+    visual.addEventListener("pointermove", (event) => {
+      const rect = visual.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      visual.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+      visual.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+      visual.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+    });
+    visual.addEventListener("pointerleave", () => {
+      visual.style.transform = "perspective(1000px) rotateY(0) rotateX(0)";
+    });
+  }
+
+  document.querySelectorAll(".expertise-card,.work-item").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+    });
+  });
+
+  const counters = document.querySelectorAll("[data-count]");
+  if (counters.length && !reduce && "IntersectionObserver" in window) {
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const node = entry.target;
+        const target = Number(node.dataset.count);
+        const suffix = node.dataset.suffix || "";
+        const start = performance.now();
+        const duration = 1100;
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          node.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        observer.unobserve(node);
+      });
+    }, { threshold: .65 });
+    counters.forEach((node) => counterObserver.observe(node));
+  }
+})();
