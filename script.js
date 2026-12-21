@@ -73,3 +73,86 @@ if (resumeLink) {
     })
     .catch(() => {});
 }
+
+
+// Clickable expertise and project cards expand into focused detail panels.
+(() => {
+  const cards = document.querySelectorAll(".expertise-card, .work-item");
+  if (!cards.length) return;
+
+  const layer = document.createElement("div");
+  layer.className = "detail-layer";
+  layer.innerHTML = `
+    <section class="detail-window" role="dialog" aria-modal="true" aria-label="More details">
+      <button class="detail-close" type="button" aria-label="Close details">×</button>
+      <div class="detail-body"></div>
+      <span class="detail-hint">Click outside or press Escape to close</span>
+    </section>`;
+  document.body.appendChild(layer);
+
+  const panel = layer.querySelector(".detail-window");
+  const body = layer.querySelector(".detail-body");
+  const closeButton = layer.querySelector(".detail-close");
+  let activeCard = null;
+  let closeTimer = null;
+
+  function closeDetails() {
+    if (!layer.classList.contains("is-open")) return;
+    layer.classList.remove("is-open");
+    document.body.classList.remove("detail-active");
+    window.setTimeout(() => {
+      if (!layer.classList.contains("is-open")) {
+        body.replaceChildren();
+        if (activeCard) activeCard.classList.remove("is-opening");
+        activeCard = null;
+      }
+    }, 360);
+  }
+
+  function openDetails(card) {
+    if (layer.classList.contains("is-open")) closeDetails();
+    activeCard = card;
+    const clone = card.cloneNode(true);
+    clone.classList.remove("reveal", "is-visible", "is-opening");
+    clone.removeAttribute("tabindex");
+    clone.removeAttribute("role");
+    clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+    body.replaceChildren(clone);
+    card.classList.add("is-opening");
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      layer.classList.add("is-open");
+      document.body.classList.add("detail-active");
+      closeButton.focus({ preventScroll: true });
+    }, 230);
+  }
+
+  cards.forEach((card) => {
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", `Open details: ${card.querySelector("h3")?.textContent || "More information"}`);
+
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+    });
+
+    card.addEventListener("click", () => openDetails(card));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openDetails(card);
+      }
+    });
+  });
+
+  closeButton.addEventListener("click", closeDetails);
+  layer.addEventListener("click", (event) => {
+    if (event.target === layer) closeDetails();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDetails();
+  });
+})();
