@@ -96,3 +96,70 @@ html { scroll-behavior: smooth; }
   .reveal, .hero-console, .glow, .ticker div, .pipe-node.active:before { animation:none!important; transition:none!important; }
   .reveal { opacity:1; transform:none; filter:none; }
 }
+
+
+/* Site-wide hover language: every meaningful UI element responds consistently */
+a, button, .hero-facts div, .console-head, .console-foot span,
+.availability, .section-kicker, .eyebrow, .arch-top, .architecture-note,
+.stage-detail, .arch-bottom, .feedback-line span, .career-tags span,
+.mini-tags span, .security-flow span, .skill-groups > div,
+.profile-principle, .incident-live, .command-box, .footer > span {
+  transition:
+    color .22s ease,
+    border-color .22s ease,
+    background-color .22s ease,
+    box-shadow .22s ease,
+    transform .25s cubic-bezier(.2,.75,.2,1),
+    opacity .22s ease;
+}
+a:hover { color: #c4bbff; }
+.nav a:not(.nav-contact):hover { transform: translateY(-2px); text-shadow: 0 0 18px #a99cff55; }
+.nav-contact:hover { background: #171f35; border-color: #a99cff; box-shadow: 0 0 20px #a99cff20; transform: translateY(-2px); }
+.btn-quiet:hover { background: #151e30; box-shadow: 0 8px 24px #0003; transform: translateY(-3px); }
+.hero-facts div:hover { transform: translateY(-4px); }
+.hero-facts div:hover strong { color: #b9afff; text-shadow: 0 0 20px #a99cff55; }
+.availability:hover { border-color: #7a72c8; background: #151d31; transform: translateY(-2px); }
+.console-head:hover, .console-foot span:hover { color: #c2baff; }
+.console-foot span:hover { transform: translateY(-2px); }
+.console-line:hover { background: #a99cff0a; border-radius: 3px; }
+.section-kicker:hover, .eyebrow:hover { color: #c8c0ff; transform: translateX(3px); }
+.arch-top:hover { color: #dce5f4; }
+.stage-detail:hover { background: #111e31; border-color: #4a4b7e; }
+.feedback-line span:hover { color: #d4ceff; transform: translateY(-2px); }
+.architecture-note:hover { color: #b4c0d2; }
+.ecosystem-card:hover h3, .security-card:hover h3 { color: #c3bbff; }
+.ecosystem-card:hover .mini-tags span, .career-tags span:hover, .mini-tags span:hover {
+  color: #dedaff; border-color: #8278d7; background: #a99cff0c; transform: translateY(-2px);
+}
+.security-flow span:hover { color: #d8d3ff; transform: translateY(-2px); }
+.security-card:hover .security-flow { border-color: #625b9d; }
+.career-title span:hover { color: #d4ceff; border-color: #8278d7; background: #a99cff0c; }
+.career-tags span:hover { transform: translateY(-2px); }
+.skill-groups > div:hover { transform: translateY(-4px); border-color: #8f83f4; }
+.skill-groups > div:hover h3 { color: #c3bbff; }
+.profile-principle:hover { border-left-color: #c1b8ff; background: linear-gradient(90deg,#a99cff0b,transparent); padding-left: 23px!important; }
+.command-box:hover { border-color: #6e68a8; box-shadow: 0 8px 28px #0003; }
+.command-box button:hover { color: #e1ddff; text-shadow: 0 0 12px #a99cff55; }
+.incident-live:hover { color: #c5d5e8; }
+.footer > span:hover { color: #c3cce0; }
+.credential:hover .credential-icon { background: #2a2850; color: #d4ceff; transform: rotate(-5deg) scale(1.08); }
+.replay:hover { background: #a99cff12; box-shadow: 0 0 18px #a99cff1a; transform: translateY(-2px); }
+.logo:hover { color: #fff; }
+.logo:hover small { color: #b4aaff; }
+.contact-links a:not(.btn):hover { transform: translateX(5px); color: #c5bcff; }
+.contact-links a:not(.btn):hover:after { content: " ↗"; color: #9e92ff; }
+
+@media (hover:none) {
+  a:hover, .nav a:not(.nav-contact):hover, .hero-facts div:hover,
+  .skill-groups > div:hover, .profile-principle:hover,
+  .contact-links a:not(.btn):hover { transform: none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  a, button, .hero-facts div, .console-head, .console-foot span,
+  .availability, .section-kicker, .eyebrow, .arch-top, .architecture-note,
+  .stage-detail, .arch-bottom, .feedback-line span, .career-tags span,
+  .mini-tags span, .security-flow span, .skill-groups > div,
+  .profile-principle, .incident-live, .command-box, .footer > span {
+    transition: none !important;
+  }
+}
