@@ -1,13 +1,30 @@
 const menu=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');}));document.querySelector('#year').textContent=new Date().getFullYear();
 const stageData={
-source:{name:'SOURCE',title:'Version-controlled change',copy:'A change starts in GitLab. Branch controls, merge requests and peer review establish traceability before infrastructure or application changes move forward.',tags:['GitLab','Merge request','Code review']},
-build:{name:'BUILD & VALIDATE',title:'Validate before promotion',copy:'The CI workflow runs the relevant build, tests and quality checks. Pipeline stages make failures visible early and preserve a repeatable path from commit to artifact.',tags:['GitLab CI/CD','Quality checks','Build artifact']},
-iac:{name:'INFRASTRUCTURE',title:'Plan infrastructure changes',copy:'Terraform and Terragrunt manage repeatable cloud configuration. Review plans, apply controlled changes and keep state and module boundaries disciplined.',tags:['Terraform','Terragrunt','Reusable modules']},
-secure:{name:'SECURITY GATES',title:'Find risk before release',copy:'Security checks and cloud posture findings are used to identify misconfigurations and vulnerabilities. Prioritize by exposure and severity, assign owners and verify remediation.',tags:['Wiz CNAPP','IaC scanning','Policy checks']},
-runtime:{name:'RUNTIME',title:'Deliver workloads to GKE',copy:'Container workloads are deployed to GKE using controlled rollout patterns. Validate readiness, service health and rollback conditions rather than treating a successful deployment as proof of healthy production.',tags:['GKE','Kubernetes','Helm / rollout']},
-observe:{name:'OBSERVABILITY',title:'Close the operational feedback loop',copy:'Metrics, dashboards and external availability signals help detect degradation. Incidents feed back into platform changes, runbooks, alert tuning and preventive engineering.',tags:['Prometheus','Grafana','Catchpoint']}
+source:{name:'PROFILE',title:'Azam Ansari | Senior Associate DevOps Engineer',copy:'I bring 7+ years of experience across cloud infrastructure, DevOps, platform operations and security. At Synechron, I support enterprise GCP environments and global engineering teams across AMER, EMEA and APAC.',tags:['Synechron','7+ years','AMER · EMEA · APAC']},
+build:{name:'CLOUD PLATFORM',title:'GCP infrastructure and Kubernetes',copy:'My platform work centres on GCP and GKE: cluster lifecycle operations, upgrades, IAM governance, network controls and supporting production workloads with a focus on availability and controlled change.',tags:['GCP','GKE','IAM governance','Network controls']},
+iac:{name:'INFRASTRUCTURE AUTOMATION',title:'Repeatable infrastructure with Terraform',copy:'I build and maintain reusable Terraform modules and use Terragrunt to standardize infrastructure provisioning. The goal is consistent environments, reviewed plans, controlled applies and less one-off configuration.',tags:['Terraform','Terragrunt','Reusable modules','GitLab CI/CD']},
+secure:{name:'CLOUD SECURITY',title:'Security integrated into platform operations',copy:'I have worked with Wiz CNAPP for cloud posture and vulnerability remediation, Cyderes security integrations and SentinelOne protection for Kubernetes workloads and endpoints. Focused remediation and stronger baselines contributed to up to 50% reduction in critical and high-severity vulnerabilities.',tags:['Wiz CNAPP','Cyderes','SentinelOne','Vulnerability remediation']},
+runtime:{name:'PRODUCTION OPERATIONS',title:'Operate, troubleshoot and recover production',copy:'I support production Kubernetes environments through upgrades, incident triage, service-health validation, observability and root-cause analysis. I prioritize evidence-led troubleshooting, reversible mitigations and clear operational communication.',tags:['Kubernetes','Incident response','RCA','Prometheus / Grafana','Catchpoint']},
+observe:{name:'CAREER IMPACT',title:'Secure platforms. Measurable outcomes.',copy:'My experience spans cloud platform engineering, DevSecOps and data-platform security patterns, including Snowflake RBAC and RSA key-pair authentication, plus exposure to DataRobot in a data and AI ecosystem.',tags:['30+ GCP projects supported','Up to 50% fewer critical/high findings','Snowflake RBAC','DataRobot ecosystem']}
 };
-const nodes=[...document.querySelectorAll('.pipe-node')];function setStage(key){const d=stageData[key];if(!d)return;nodes.forEach(n=>n.classList.toggle('active',n.dataset.stage===key));document.querySelector('#stage-index').textContent='STAGE '+String(nodes.findIndex(n=>n.dataset.stage===key)+1).padStart(2,'0')+' / '+d.name;document.querySelector('#stage-title').textContent=d.title;document.querySelector('#stage-copy').textContent=d.copy;document.querySelector('#stage-tags').innerHTML=d.tags.map(t=>`<span>${t}</span>`).join('');}nodes.forEach(n=>n.addEventListener('click',()=>setStage(n.dataset.stage)));document.querySelector('#replay')?.addEventListener('click',()=>{let i=0;const run=()=>{setStage(nodes[i].dataset.stage);i++;if(i<nodes.length)setTimeout(run,550)};run();});
+const nodes=[...document.querySelectorAll('.pipe-node')];
+function setStage(key){
+ const d=stageData[key];if(!d)return;
+ nodes.forEach(n=>n.classList.toggle('active',n.dataset.stage===key));
+ document.querySelector('#stage-index').textContent='CHAPTER '+String(nodes.findIndex(n=>n.dataset.stage===key)+1).padStart(2,'0')+' / '+d.name;
+ document.querySelector('#stage-title').textContent=d.title;
+ document.querySelector('#stage-copy').textContent=d.copy;
+ document.querySelector('#stage-tags').innerHTML=d.tags.map(t=>`<span>${t}</span>`).join('');
+}
+nodes.forEach(n=>n.addEventListener('click',()=>setStage(n.dataset.stage)));
+let profileTimer=null;
+function playProfile(){
+ let i=0;if(profileTimer)clearInterval(profileTimer);
+ const run=()=>{setStage(nodes[i].dataset.stage);i++;if(i>=nodes.length){clearInterval(profileTimer);profileTimer=null;}};
+ run();profileTimer=setInterval(run,2600);
+}
+document.querySelector('#replay')?.addEventListener('click',playProfile);
+playProfile();
 const incidents={
 detect:{phase:'DETECTION',title:'Establish impact before touching the system.',copy:'Confirm the alert, affected service, region, customer impact and start time. Compare service-level indicators with recent deployments and infrastructure changes.',cmd:'kubectl get pods -A\\nkubectl get events -A --sort-by=.lastTimestamp\\nkubectl top nodes',guard:'Do not restart pods blindly. Preserve evidence and establish scope first.'},
 triage:{phase:'TECHNICAL TRIAGE',title:'Isolate the failing layer.',copy:'Check application health, pod state, node pressure, service endpoints, DNS, network policy, IAM and dependent services. Follow the request path and compare healthy versus unhealthy workloads.',cmd:'kubectl describe pod <pod> -n <namespace>\\nkubectl logs <pod> -n <namespace> --previous\\nkubectl get svc,endpoints -n <namespace>\\ndf -h && free -m && top',guard:'Use read-only diagnostics first. Capture events, logs and resource signals before making changes.'},
