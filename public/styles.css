@@ -1088,3 +1088,244 @@ html[data-theme="dark"] .theme-toggle:hover, html[data-theme="dark"] .theme-togg
   .theme-toggle { min-height: 36px; padding: 7px 9px; margin-left: auto; margin-right: 0; }
   .theme-toggle-label { display: none; }
 }
+
+
+
+/* FINAL LIGHT-MODE CLEANUP
+   Removes legacy dark panels and legacy purple/green hover states.
+   Dark mode remains controlled exclusively by html[data-theme="dark"]. */
+html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) main {
+  background: #ffffff !important;
+  color: #17263b !important;
+}
+html:not([data-theme="dark"]) .hero,
+html:not([data-theme="dark"]) .section,
+html:not([data-theme="dark"]) #profile,
+html:not([data-theme="dark"]) #security,
+html:not([data-theme="dark"]) #experience,
+html:not([data-theme="dark"]) #skills,
+html:not([data-theme="dark"]) .ops-section,
+html:not([data-theme="dark"]) .architecture-section,
+html:not([data-theme="dark"]) .contact-section,
+html:not([data-theme="dark"]) .footer {
+  background: #ffffff !important;
+  color: #17263b !important;
+  border-color: #e2eaf3 !important;
+}
+html:not([data-theme="dark"]) .architecture-section,
+html:not([data-theme="dark"]) .ops-section,
+html:not([data-theme="dark"]) .skill-section {
+  background: #f7f9fc !important;
+}
+html:not([data-theme="dark"]) .contact-section {
+  background: #f4f7fb !important;
+}
+html:not([data-theme="dark"]) .footer {
+  background: #ffffff !important;
+  color: #596a80 !important;
+  border-top: 1px solid #dce4ef !important;
+}
+html:not([data-theme="dark"]) .contact-inner h2,
+html:not([data-theme="dark"]) .contact-inner h2 em {
+  color: #102b50 !important;
+}
+html:not([data-theme="dark"]) .contact-links,
+html:not([data-theme="dark"]) .contact-links a,
+html:not([data-theme="dark"]) .footer a {
+  color: #29496f !important;
+}
+html:not([data-theme="dark"]) .hero-console,
+html:not([data-theme="dark"]) .console-head,
+html:not([data-theme="dark"]) .console-foot,
+html:not([data-theme="dark"]) .incident-board,
+html:not([data-theme="dark"]) .incident-rail,
+html:not([data-theme="dark"]) .incident-detail,
+html:not([data-theme="dark"]) .architecture-shell,
+html:not([data-theme="dark"]) .stage-detail,
+html:not([data-theme="dark"]) .command-box,
+html:not([data-theme="dark"]) .ops-principle,
+html:not([data-theme="dark"]) .credential,
+html:not([data-theme="dark"]) .ecosystem-card,
+html:not([data-theme="dark"]) .security-card,
+html:not([data-theme="dark"]) .career-body,
+html:not([data-theme="dark"]) .skill-groups > div,
+html:not([data-theme="dark"]) .portrait-code-card,
+html:not([data-theme="dark"]) .azam-chat-panel,
+html:not([data-theme="dark"]) .azam-chat-messages,
+html:not([data-theme="dark"]) .azam-chat-form {
+  background: #ffffff !important;
+  color: #17263b !important;
+  border-color: #dce4ef !important;
+  box-shadow: 0 8px 24px rgba(16,43,80,.055) !important;
+}
+html:not([data-theme="dark"]) .hero-console {
+  background: #f8faff !important;
+}
+html:not([data-theme="dark"]) .console-head,
+html:not([data-theme="dark"]) .console-foot,
+html:not([data-theme="dark"]) .incident-rail {
+  background: #f5f8fc !important;
+}
+html:not([data-theme="dark"]) .console-line,
+html:not([data-theme="dark"]) .console-line .key,
+html:not([data-theme="dark"]) .console-status,
+html:not([data-theme="dark"]) .console-foot span,
+html:not([data-theme="dark"]) .incident-detail,
+html:not([data-theme="dark"]) .incident-detail p,
+html:not([data-theme="dark"]) .incident-guardrail {
+  color: #52647c !important;
+}
+html:not([data-theme="dark"]) .console-line .val,
+html:not([data-theme="dark"]) .console-head strong,
+html:not([data-theme="dark"]) .incident-detail h3,
+html:not([data-theme="dark"]) .command-box code {
+  color: #17375f !important;
+}
+html:not([data-theme="dark"]) .incident-step {
+  color: #435872 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+html:not([data-theme="dark"]) .command-box {
+  background: #f5f8fc !important;
+}
+html:not([data-theme="dark"]) .command-box > div {
+  border-color: #dce4ef !important;
+}
+html:not([data-theme="dark"]) .portrait-code-card {
+  background: rgba(255,255,255,.97) !important;
+}
+html:not([data-theme="dark"]) .azam-chat-header {
+  background: #102b50 !important;
+  color: #ffffff !important;
+}
+html:not([data-theme="dark"]) .azam-chat-bubble {
+  background: #eaf1fb !important;
+  color: #203a5a !important;
+}
+html:not([data-theme="dark"]) .azam-chat-bubble.user {
+  background: #102b50 !important;
+  color: #ffffff !important;
+}
+html:not([data-theme="dark"]) .azam-chat-form textarea {
+  color: #17263b !important;
+  background: #ffffff !important;
+}
+html:not([data-theme="dark"]) .ticker {
+  background: #f5f8fc !important;
+  color: #526781 !important;
+  border-color: #e2eaf3 !important;
+}
+html:not([data-theme="dark"]) .pipe-node,
+html:not([data-theme="dark"]) .replay,
+html:not([data-theme="dark"]) .detail-tags span,
+html:not([data-theme="dark"]) .mini-tags span,
+html:not([data-theme="dark"]) .career-tags span,
+html:not([data-theme="dark"]) .career-title span,
+html:not([data-theme="dark"]) .skill-item,
+html:not([data-theme="dark"]) .tech-chip {
+  background: #ffffff !important;
+  color: #29496f !important;
+  border-color: #d5dfeb !important;
+}
+html:not([data-theme="dark"]) .pipe-icon,
+html:not([data-theme="dark"]) .credential-icon,
+html:not([data-theme="dark"]) .security-mark {
+  background: #eaf1fb !important;
+  color: #2459a6 !important;
+}
+html:not([data-theme="dark"]) .snow,
+html:not([data-theme="dark"]) .robot,
+html:not([data-theme="dark"]) .gcp {
+  background: #eaf1fb !important;
+  color: #2459a6 !important;
+}
+
+/* One consistent hover system: pale blue surface, navy text, blue border.
+   No dark fills, purple glow, green glow, or black hover shadows in light mode. */
+html:not([data-theme="dark"]) a:hover,
+html:not([data-theme="dark"]) button:hover,
+html:not([data-theme="dark"]) .nav a:hover,
+html:not([data-theme="dark"]) .nav-contact:hover,
+html:not([data-theme="dark"]) .btn-primary:hover,
+html:not([data-theme="dark"]) .btn-quiet:hover,
+html:not([data-theme="dark"]) .theme-toggle:hover,
+html:not([data-theme="dark"]) .pipe-node:hover,
+html:not([data-theme="dark"]) .pipe-node.active,
+html:not([data-theme="dark"]) .replay:hover,
+html:not([data-theme="dark"]) .incident-step:hover,
+html:not([data-theme="dark"]) .incident-step.active,
+html:not([data-theme="dark"]) .ecosystem-card:hover,
+html:not([data-theme="dark"]) .security-card:hover,
+html:not([data-theme="dark"]) .credential:hover,
+html:not([data-theme="dark"]) .career-item:hover,
+html:not([data-theme="dark"]) .career-tags span:hover,
+html:not([data-theme="dark"]) .career-title span:hover,
+html:not([data-theme="dark"]) .skill-groups > div:hover,
+html:not([data-theme="dark"]) .skill-item:hover,
+html:not([data-theme="dark"]) .tech-chip:hover,
+html:not([data-theme="dark"]) .availability:hover,
+html:not([data-theme="dark"]) .stage-detail:hover,
+html:not([data-theme="dark"]) .profile-principle:hover,
+html:not([data-theme="dark"]) .command-box:hover,
+html:not([data-theme="dark"]) .azam-chat-suggestions button:hover,
+html:not([data-theme="dark"]) .azam-chat-launcher:hover,
+html:not([data-theme="dark"]) .azam-chat-close:hover {
+  background-color: #edf4fc !important;
+  background-image: none !important;
+  color: #173f70 !important;
+  border-color: #8eacd2 !important;
+  box-shadow: 0 5px 16px rgba(36,89,166,.09) !important;
+  text-shadow: none !important;
+}
+html:not([data-theme="dark"]) .btn-primary:hover,
+html:not([data-theme="dark"]) .nav-contact:hover,
+html:not([data-theme="dark"]) .azam-chat-launcher:hover,
+html:not([data-theme="dark"]) .azam-chat-form button:hover,
+html:not([data-theme="dark"]) .command-box button:hover {
+  background: #1a4788 !important;
+  color: #ffffff !important;
+  border-color: #1a4788 !important;
+}
+html:not([data-theme="dark"]) .contact-links a:hover,
+html:not([data-theme="dark"]) .footer a:hover {
+  background: transparent !important;
+  color: #2459a6 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-decoration: underline;
+  text-decoration-color: #9bb7d8;
+}
+html:not([data-theme="dark"]) .logo:hover,
+html:not([data-theme="dark"]) .logo:hover small,
+html:not([data-theme="dark"]) .hero-facts div:hover strong,
+html:not([data-theme="dark"]) .ecosystem-card:hover h3,
+html:not([data-theme="dark"]) .security-card:hover h3,
+html:not([data-theme="dark"]) .skill-groups > div:hover h3 {
+  color: #2459a6 !important;
+  text-shadow: none !important;
+}
+html:not([data-theme="dark"]) .console-line:hover,
+html:not([data-theme="dark"]) .console-line:hover .val,
+html:not([data-theme="dark"]) .console-head:hover,
+html:not([data-theme="dark"]) .console-foot span:hover,
+html:not([data-theme="dark"]) .feedback-line span:hover,
+html:not([data-theme="dark"]) .security-flow span:hover,
+html:not([data-theme="dark"]) .incident-live:hover {
+  color: #2459a6 !important;
+  background: #edf4fc !important;
+  text-shadow: none !important;
+}
+html:not([data-theme="dark"]) .btn-quiet:hover,
+html:not([data-theme="dark"]) .replay:hover,
+html:not([data-theme="dark"]) .incident-step:hover,
+html:not([data-theme="dark"]) .pipe-node:hover,
+html:not([data-theme="dark"]) .pipe-node.active {
+  transform: none !important;
+}
+html:not([data-theme="dark"]) a:focus-visible,
+html:not([data-theme="dark"]) button:focus-visible {
+  outline: 3px solid rgba(36,89,166,.42) !important;
+  outline-offset: 3px;
+}
