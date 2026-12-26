@@ -35,3 +35,8 @@ The original uploaded README described Cloudflare Pages. For Pages, set the buil
 - Configure Cloudflare rate limiting/WAF rules for `/api/chat` and monitor Workers AI usage before public launch.
 
 Workers AI inference runs on Cloudflare and may incur usage charges. Check your Cloudflare account's current Workers AI pricing and limits before enabling it publicly.
+
+
+## Visual theme refresh
+
+The portfolio now uses a premium charcoal, emerald and warm-white palette. The same stylesheet is included in both the project root and `public/` so the static asset deployment receives the updated theme. The existing content, layout, navigation, animations, and chatbot behavior are retained.
