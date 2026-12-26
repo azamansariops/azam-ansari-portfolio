@@ -2180,3 +2180,704 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .case-flow > i { transform: rotate(90deg); justify-self: center; line-height: 1; }
   .case-study-expanded > .case-lead { font-size: 15px !important; }
 }
+
+
+
+/* ==========================================================
+   AZAM PORTFOLIO - ORANGE / BLACK DESIGN SYSTEM
+   Warm, restrained orange accents with true near-black dark mode.
+   ========================================================== */
+:root {
+  color-scheme: light;
+  --page: #faf8f5;
+  --page-alt: #f2eee8;
+  --surface: #ffffff;
+  --surface-2: #f7f3ed;
+  --surface-3: #eee7dc;
+  --ink: #171411;
+  --ink-2: #51483f;
+  --muted: #75695e;
+  --faint: #918477;
+  --line: #e5d9ca;
+  --line-strong: #d3bda5;
+  --accent: #e87519;
+  --accent-2: #ff8a2a;
+  --accent-soft: #fff0e2;
+  --status: #b85b12;
+  --status-soft: #fff0e2;
+  --link: #c85d0b;
+  --shadow: 0 10px 28px rgba(45, 27, 12, .07);
+  --shadow-hover: 0 16px 36px rgba(45, 27, 12, .13);
+  --focus: rgba(232, 117, 25, .38);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #090909;
+  --page-alt: #101010;
+  --surface: #151515;
+  --surface-2: #1c1c1c;
+  --surface-3: #252321;
+  --ink: #f5f1eb;
+  --ink-2: #d0c7bc;
+  --muted: #a99d91;
+  --faint: #85796e;
+  --line: #302b26;
+  --line-strong: #514338;
+  --accent: #ff8528;
+  --accent-2: #ffa04f;
+  --accent-soft: #321d0e;
+  --status: #ff9a43;
+  --status-soft: #332012;
+  --link: #ffa04f;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .38);
+  --shadow-hover: 0 18px 42px rgba(0, 0, 0, .52);
+  --focus: rgba(255, 133, 40, .48);
+}
+html, body { background: var(--page) !important; color: var(--ink) !important; }
+.hero, #profile, #security, #experience, #skills, .contact-section, .footer {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+}
+.architecture-section, .ops-section, .skill-section, .ticker, .contact-section {
+  background: var(--page-alt) !important;
+  color: var(--ink) !important;
+}
+.ops-section, .architecture-section { background-image: none !important; }
+h1 span, .hero h1 span, .hero-facts strong, .logo-symbol, .nav a:hover,
+.nav a:focus-visible, em, .hero-linkedin, .contact-links a, .footer a {
+  color: var(--accent) !important;
+}
+.btn-primary, .nav-contact, .azam-chat-launcher, .azam-chat-form button,
+#operations .command-box button {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #17100a !important;
+}
+.btn-primary:hover, .nav-contact:hover, .azam-chat-launcher:hover,
+.azam-chat-form button:hover, #operations .command-box button:hover {
+  background: var(--accent-2) !important;
+  border-color: var(--accent-2) !important;
+  color: #17100a !important;
+}
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .nav-contact,
+html[data-theme="dark"] .azam-chat-launcher,
+html[data-theme="dark"] .azam-chat-form button,
+html[data-theme="dark"] #operations .command-box button {
+  color: #17100a !important;
+}
+.availability, .section-label span:first-child, .pipe-icon, .ecosystem-logo,
+.security-mark, .credential-icon, .case-index, .case-status {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--line-strong) !important;
+}
+.pipe-node.active, .incident-step.active,
+#operations .incident-step:hover, #operations .incident-step:focus-visible,
+#operations .incident-step.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+#operations .command-box code, .security-flow span, .case-flow b,
+.case-flow > i, .case-outcome strong, .case-study-principle strong {
+  color: var(--accent) !important;
+}
+#operations .incident-guardrail {
+  background: var(--status-soft) !important;
+  border-left-color: var(--status) !important;
+}
+#operations .incident-guardrail b, #operations .incident-live {
+  color: var(--status) !important;
+}
+.ecosystem-card:hover, .security-card:hover, .credential:hover,
+.career-item:hover, .skill-groups > div:hover, .stage-detail:hover,
+.architecture-shell:hover, .incident-board:hover, .case-card:hover {
+  border-color: var(--accent) !important;
+}
+.pipe-node:hover, .incident-step:hover, .skill-item:hover, .tech-chip:hover,
+.replay:hover, .detail-tags span:hover, .mini-tags span:hover,
+.career-tags span:hover, .theme-toggle:hover, .menu-toggle:hover, .btn-quiet:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.case-study-principle, .ops-principle {
+  background: var(--accent-soft) !important;
+  border-left-color: var(--accent) !important;
+}
+
+
+
+/* ==========================================================
+   FINAL POLISH - HERO CAPTION, INTERACTION STATES & PALETTE
+   ========================================================== */
+
+/* Hero caption: readable, balanced and consistently styled. */
+.hero-portrait-wrap { isolation: isolate; }
+.portrait-caption {
+  left: clamp(0px, 1vw, 14px) !important;
+  bottom: 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: max-content !important;
+  max-width: calc(100% - 18px) !important;
+  padding: 11px 14px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--surface) 94%, transparent) !important;
+  color: var(--ink-2) !important;
+  box-shadow: 0 8px 24px rgba(20, 12, 5, .12) !important;
+  font: 700 10px/1.45 "DM Mono", monospace !important;
+  letter-spacing: .095em !important;
+  white-space: normal !important;
+  backdrop-filter: blur(12px);
+}
+.portrait-caption span {
+  display: block;
+  min-width: 0;
+  color: var(--ink-2) !important;
+}
+.portrait-caption i {
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  background: var(--accent) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent) !important;
+}
+
+/* Expert palette: orange is an accent, not a background wash. */
+:root {
+  --accent: #d96512;
+  --accent-2: #f07a1a;
+  --accent-soft: #fff1e5;
+  --link: #b94f08;
+  --line-strong: #cfb69e;
+  --focus: rgba(217, 101, 18, .34);
+}
+html[data-theme="dark"] {
+  --accent: #ff8733;
+  --accent-2: #ffa052;
+  --accent-soft: #321d10;
+  --link: #ffad70;
+  --line-strong: #594332;
+  --focus: rgba(255, 135, 51, .44);
+}
+
+/* Normalize hover/focus feedback across all cards and controls.
+   No green, purple, blue or dark text flashes on hover. */
+a:not(.btn):not(.nav-contact):hover,
+a:not(.btn):not(.nav-contact):focus-visible {
+  color: var(--accent) !important;
+}
+.nav a:hover, .nav a:focus-visible,
+.logo:hover, .hero-linkedin:hover,
+.contact-links a:hover, .footer a:hover {
+  color: var(--accent) !important;
+  text-decoration-color: var(--accent) !important;
+}
+.ecosystem-card, .security-card, .credential, .career-item,
+.skill-groups > div, .stage-detail, .architecture-shell,
+.incident-board, .case-card, .case-study-block,
+.pipe-node, .incident-step, .skill-item, .tech-chip,
+.replay, .theme-toggle, .menu-toggle, .btn-quiet {
+  transition:
+    background-color .18s ease,
+    color .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease !important;
+}
+.ecosystem-card:hover, .security-card:hover, .credential:hover,
+.career-item:hover, .skill-groups > div:hover, .stage-detail:hover,
+.architecture-shell:hover, .incident-board:hover, .case-card:hover,
+.case-study-block:hover {
+  background: var(--surface) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 14px 34px rgba(25, 16, 8, .10) !important;
+}
+html[data-theme="dark"] .ecosystem-card:hover,
+html[data-theme="dark"] .security-card:hover,
+html[data-theme="dark"] .credential:hover,
+html[data-theme="dark"] .career-item:hover,
+html[data-theme="dark"] .skill-groups > div:hover,
+html[data-theme="dark"] .stage-detail:hover,
+html[data-theme="dark"] .architecture-shell:hover,
+html[data-theme="dark"] .incident-board:hover,
+html[data-theme="dark"] .case-card:hover,
+html[data-theme="dark"] .case-study-block:hover {
+  background: #1b1917 !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .42) !important;
+}
+.pipe-node:hover, .incident-step:hover, .skill-item:hover,
+.tech-chip:hover, .replay:hover, .detail-tags span:hover,
+.mini-tags span:hover, .career-tags span:hover,
+.theme-toggle:hover, .menu-toggle:hover, .btn-quiet:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.pipe-node:hover b, .pipe-node:hover small,
+.incident-step:hover b, .incident-step:hover small,
+.skill-item:hover *, .tech-chip:hover *,
+.replay:hover *, .btn-quiet:hover {
+  color: var(--accent) !important;
+}
+.btn-primary, .nav-contact, .azam-chat-launcher,
+.azam-chat-form button, #operations .command-box button {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 22%, transparent) !important;
+}
+.btn-primary:hover, .nav-contact:hover, .azam-chat-launcher:hover,
+.azam-chat-form button:hover, #operations .command-box button:hover {
+  background: var(--accent-2) !important;
+  color: #1a1008 !important;
+  border-color: var(--accent-2) !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent) !important;
+  transform: translateY(-2px) !important;
+}
+.btn-quiet:hover {
+  transform: translateY(-1px) !important;
+}
+.availability:hover, .case-status:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.section-label span:first-child,
+.pipe-icon, .ecosystem-logo, .security-mark, .credential-icon,
+.case-index {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line)) !important;
+}
+.ticker b { color: var(--accent) !important; }
+#operations .incident-step.active,
+#operations .incident-step:hover,
+#operations .incident-step:focus-visible {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line)) !important;
+}
+#operations .incident-step.active *,
+#operations .incident-step:hover * { color: var(--accent) !important; }
+
+@media (max-width: 650px) {
+  .portrait-caption {
+    left: 0 !important;
+    bottom: 10px !important;
+    max-width: calc(100% - 8px) !important;
+    padding: 9px 11px !important;
+    font-size: 8px !important;
+    letter-spacing: .07em !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-card, .security-card, .credential, .career-item,
+  .skill-groups > div, .stage-detail, .architecture-shell,
+  .incident-board, .case-card, .case-study-block,
+  .pipe-node, .incident-step, .skill-item, .tech-chip,
+  .replay, .theme-toggle, .menu-toggle, .btn-quiet {
+    transition: none !important;
+  }
+}
+
+
+/* Final light-mode interaction palette: remove legacy blue hover states. */
+html:not([data-theme="dark"]) {
+  --blue: var(--accent);
+  --blue-hover: var(--accent-2);
+  --blue-soft: var(--accent-soft);
+}
+html:not([data-theme="dark"]) :is(
+  a, button, .pipe-node, .incident-step, .replay, .btn,
+  .nav-contact, .theme-toggle, .menu-toggle, .azam-chat-launcher,
+  .azam-chat-suggestions button, .azam-chat-form button,
+  .command-box button, .availability, .case-status,
+  .ecosystem-card, .security-card, .credential, .career-item,
+  .skill-groups > div, .stage-detail, .architecture-shell,
+  .incident-board, .case-card, .case-study-block,
+  .skill-item, .tech-chip, .detail-tags span, .mini-tags span,
+  .career-tags span
+):is(:hover, :focus-visible, .active) {
+  border-color: var(--accent) !important;
+  outline-color: var(--accent) !important;
+}
+html:not([data-theme="dark"]) :is(
+  .pipe-node, .incident-step, .replay, .btn-quiet,
+  .theme-toggle, .menu-toggle, .availability, .case-status,
+  .azam-chat-suggestions button, .skill-item, .tech-chip,
+  .detail-tags span, .mini-tags span, .career-tags span
+):is(:hover, :focus-visible, .active) {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  box-shadow: none !important;
+}
+html:not([data-theme="dark"]) :is(
+  .pipe-node, .incident-step, .replay, .btn-quiet,
+  .azam-chat-suggestions button
+):is(:hover, :focus-visible, .active) * {
+  color: var(--accent) !important;
+}
+html:not([data-theme="dark"]) :is(
+  .btn-primary, .nav-contact, .azam-chat-launcher,
+  .azam-chat-form button, .command-box button
+):is(:hover, :focus-visible) {
+  background: var(--accent-2) !important;
+  color: #241307 !important;
+  border-color: var(--accent-2) !important;
+  box-shadow: 0 7px 18px rgba(180, 82, 15, .18) !important;
+}
+html:not([data-theme="dark"]) :is(
+  .ecosystem-card, .security-card, .credential, .career-item,
+  .skill-groups > div, .stage-detail, .architecture-shell,
+  .incident-board, .case-card, .case-study-block
+):is(:hover, :focus-visible) {
+  background: var(--surface) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 12px 28px rgba(38, 25, 12, .09) !important;
+}
+html:not([data-theme="dark"]) #operations .incident-step:is(
+  :hover, :focus-visible, .active
+) {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+html:not([data-theme="dark"]) #operations .incident-step:is(
+  :hover, :focus-visible, .active
+) * {
+  color: var(--accent) !important;
+}
+html:not([data-theme="dark"]) a:not(.btn):is(:hover, :focus-visible),
+html:not([data-theme="dark"]) .nav a:is(:hover, :focus-visible),
+html:not([data-theme="dark"]) .contact-links a:is(:hover, :focus-visible),
+html:not([data-theme="dark"]) .footer a:is(:hover, :focus-visible) {
+  color: var(--accent) !important;
+  text-decoration-color: var(--accent) !important;
+}
+html:not([data-theme="dark"]) :is(a, button):focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+}
+
+
+/* Chatbot redesign: align the assistant with the portfolio's orange / black system. */
+.azam-chat-launcher-wrap { z-index: 1100; }
+.azam-chat-launcher {
+  min-height: 50px !important;
+  padding: 13px 19px !important;
+  border: 1px solid var(--accent) !important;
+  border-radius: 999px !important;
+  background: var(--accent) !important;
+  color: #fff !important;
+  font: 700 14px/1.2 "Manrope", sans-serif !important;
+  letter-spacing: .01em;
+  box-shadow: 0 10px 28px rgba(36, 20, 8, .22) !important;
+}
+.azam-chat-launcher:hover, .azam-chat-launcher:focus-visible {
+  background: var(--accent-2) !important;
+  border-color: var(--accent-2) !important;
+  color: #211207 !important;
+  transform: translateY(-2px);
+}
+.azam-chat-panel {
+  width: min(460px, calc(100vw - 28px)) !important;
+  height: min(660px, calc(100dvh - 112px)) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 18px !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 28px 90px rgba(22, 15, 9, .28) !important;
+}
+.azam-chat-header {
+  min-height: 76px;
+  padding: 16px 18px !important;
+  gap: 13px !important;
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.azam-chat-avatar {
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px;
+  border: 1px solid var(--accent) !important;
+  border-radius: 13px !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  font: 800 14px "Manrope", sans-serif !important;
+}
+.azam-chat-avatar span { color: var(--accent) !important; }
+.azam-chat-heading { gap: 5px !important; }
+.azam-chat-heading strong {
+  color: var(--ink) !important;
+  font: 800 16px/1.25 "Manrope", sans-serif !important;
+  letter-spacing: -.02em;
+}
+.azam-chat-heading small {
+  color: var(--muted) !important;
+  font: 12px/1.4 "DM Sans", sans-serif !important;
+}
+.azam-chat-heading small i, .azam-chat-status-dot {
+  width: 7px; height: 7px; background: #269b65 !important;
+  box-shadow: 0 0 0 3px rgba(38,155,101,.12) !important;
+}
+.azam-chat-close {
+  color: var(--muted) !important;
+  font-size: 28px !important;
+  border-radius: 8px;
+}
+.azam-chat-close:hover, .azam-chat-close:focus-visible {
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+.azam-chat-messages {
+  padding: 20px 16px !important;
+  gap: 15px !important;
+  background: var(--page) !important;
+  scroll-padding-block: 16px;
+}
+.azam-chat-message { width: 100%; }
+.azam-chat-bubble {
+  max-width: 94% !important;
+  padding: 14px 16px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 15px 15px 15px 5px !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font: 500 16px/1.72 "DM Sans", sans-serif !important;
+  letter-spacing: .002em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.azam-chat-message.user .azam-chat-bubble {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line)) !important;
+  border-radius: 15px 15px 5px 15px !important;
+  background: var(--accent-soft) !important;
+  color: var(--ink) !important;
+}
+.azam-chat-message.pending .azam-chat-bubble { color: var(--muted) !important; }
+.azam-chat-suggestions {
+  gap: 8px !important;
+  padding: 0 16px 14px !important;
+  background: var(--page) !important;
+}
+.azam-chat-suggestions button {
+  min-height: 38px;
+  padding: 8px 12px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 999px !important;
+  background: var(--surface) !important;
+  color: var(--ink-2) !important;
+  font: 600 12px/1.25 "DM Sans", sans-serif !important;
+}
+.azam-chat-suggestions button:hover, .azam-chat-suggestions button:focus-visible {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+.azam-chat-form {
+  align-items: flex-end !important;
+  gap: 10px !important;
+  margin: 0 14px !important;
+  padding: 10px 11px 10px 14px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 14px !important;
+  background: var(--surface) !important;
+}
+.azam-chat-form:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+.azam-chat-form textarea {
+  min-height: 28px !important;
+  max-height: 120px !important;
+  padding: 4px 2px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font: 500 16px/1.55 "DM Sans", sans-serif !important;
+}
+.azam-chat-form textarea::placeholder { color: var(--muted) !important; }
+.azam-chat-form button {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: var(--accent) !important;
+  color: #fff !important;
+  font-size: 23px !important;
+}
+.azam-chat-form button:hover, .azam-chat-form button:focus-visible {
+  background: var(--accent-2) !important;
+  color: #211207 !important;
+}
+.azam-chat-footnote {
+  padding: 9px 16px 12px !important;
+  color: var(--muted) !important;
+  background: var(--surface) !important;
+  font: 11px/1.45 "DM Sans", sans-serif !important;
+}
+html[data-theme="dark"] .azam-chat-panel {
+  background: #11100f !important;
+  border-color: #39302a !important;
+  color: #f4eee8 !important;
+  box-shadow: 0 28px 90px rgba(0,0,0,.62) !important;
+}
+html[data-theme="dark"] .azam-chat-header,
+html[data-theme="dark"] .azam-chat-form,
+html[data-theme="dark"] .azam-chat-footnote {
+  background: #171513 !important;
+  border-color: #39302a !important;
+  color: #f4eee8 !important;
+}
+html[data-theme="dark"] .azam-chat-messages,
+html[data-theme="dark"] .azam-chat-suggestions {
+  background: #0e0d0c !important;
+}
+html[data-theme="dark"] .azam-chat-heading strong,
+html[data-theme="dark"] .azam-chat-bubble,
+html[data-theme="dark"] .azam-chat-form textarea {
+  color: #f4eee8 !important;
+}
+html[data-theme="dark"] .azam-chat-heading small,
+html[data-theme="dark"] .azam-chat-footnote,
+html[data-theme="dark"] .azam-chat-close {
+  color: #b8aaa0 !important;
+}
+html[data-theme="dark"] .azam-chat-avatar,
+html[data-theme="dark"] .azam-chat-bubble.user,
+html[data-theme="dark"] .azam-chat-suggestions button {
+  background: #261b14 !important;
+  border-color: #674126 !important;
+  color: #ffd0a8 !important;
+}
+html[data-theme="dark"] .azam-chat-bubble {
+  background: #191715 !important;
+  border-color: #39302a !important;
+}
+html[data-theme="dark"] .azam-chat-form textarea { background: transparent !important; }
+html[data-theme="dark"] .azam-chat-suggestions button:hover,
+html[data-theme="dark"] .azam-chat-suggestions button:focus-visible {
+  background: #352114 !important;
+  border-color: var(--accent) !important;
+  color: #ffb77f !important;
+}
+html[data-theme="dark"] .azam-chat-form:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(255,135,51,.13) !important;
+}
+@media (max-width: 650px) {
+  .azam-chat-panel {
+    width: auto !important;
+    height: min(700px, calc(100dvh - 100px)) !important;
+    border-radius: 17px !important;
+  }
+  .azam-chat-header { min-height: 70px; padding: 13px 14px !important; }
+  .azam-chat-bubble { max-width: 96% !important; font-size: 16px !important; line-height: 1.68 !important; }
+  .azam-chat-messages { padding: 16px 12px !important; }
+  .azam-chat-suggestions { padding-inline: 12px !important; }
+  .azam-chat-form { margin-inline: 10px !important; }
+  .azam-chat-footnote { font-size: 10px !important; }
+}
+
+
+/* Explicit light-mode chatbot palette. Scoped selectors prevent legacy theme
+   rules from leaking blue, purple, green or dark-mode colours into the panel. */
+html:not([data-theme="dark"]) .azam-chat-panel {
+  background: #ffffff !important;
+  color: #171411 !important;
+  border: 1px solid #e5d9ca !important;
+  box-shadow: 0 24px 70px rgba(45,27,12,.18) !important;
+}
+html:not([data-theme="dark"]) .azam-chat-header,
+html:not([data-theme="dark"]) .azam-chat-form,
+html:not([data-theme="dark"]) .azam-chat-footnote {
+  background: #f7f3ed !important;
+  color: #171411 !important;
+  border-color: #e5d9ca !important;
+}
+html:not([data-theme="dark"]) .azam-chat-messages,
+html:not([data-theme="dark"]) .azam-chat-suggestions {
+  background: #faf8f5 !important;
+}
+html:not([data-theme="dark"]) .azam-chat-avatar {
+  background: #fff1e5 !important;
+  color: #d96512 !important;
+  border: 1px solid #e7b58e !important;
+}
+html:not([data-theme="dark"]) .azam-chat-avatar span { color: #d96512 !important; }
+html:not([data-theme="dark"]) .azam-chat-heading strong {
+  color: #171411 !important;
+  font-size: 16px !important;
+}
+html:not([data-theme="dark"]) .azam-chat-heading small,
+html:not([data-theme="dark"]) .azam-chat-footnote,
+html:not([data-theme="dark"]) .azam-chat-close {
+  color: #75695e !important;
+}
+html:not([data-theme="dark"]) .azam-chat-bubble {
+  background: #ffffff !important;
+  color: #29221c !important;
+  border: 1px solid #e5d9ca !important;
+}
+html:not([data-theme="dark"]) .azam-chat-message.user .azam-chat-bubble,
+html:not([data-theme="dark"]) .azam-chat-bubble.user {
+  background: #fff1e5 !important;
+  color: #392313 !important;
+  border: 1px solid #e8c4a5 !important;
+}
+html:not([data-theme="dark"]) .azam-chat-message.pending .azam-chat-bubble {
+  color: #75695e !important;
+}
+html:not([data-theme="dark"]) .azam-chat-suggestions button {
+  background: #ffffff !important;
+  color: #51483f !important;
+  border: 1px solid #e0d2c3 !important;
+}
+html:not([data-theme="dark"]) .azam-chat-suggestions button:hover,
+html:not([data-theme="dark"]) .azam-chat-suggestions button:focus-visible {
+  background: #fff1e5 !important;
+  color: #b94f08 !important;
+  border-color: #d96512 !important;
+}
+html:not([data-theme="dark"]) .azam-chat-form {
+  border: 1px solid #d3bda5 !important;
+}
+html:not([data-theme="dark"]) .azam-chat-form:focus-within {
+  border-color: #d96512 !important;
+  box-shadow: 0 0 0 3px rgba(217,101,18,.12) !important;
+}
+html:not([data-theme="dark"]) .azam-chat-form textarea {
+  background: transparent !important;
+  color: #171411 !important;
+  caret-color: #d96512;
+}
+html:not([data-theme="dark"]) .azam-chat-form textarea::placeholder {
+  color: #918477 !important;
+}
+html:not([data-theme="dark"]) .azam-chat-form button,
+html:not([data-theme="dark"]) .azam-chat-launcher {
+  background: #d96512 !important;
+  color: #ffffff !important;
+  border-color: #d96512 !important;
+}
+html:not([data-theme="dark"]) .azam-chat-form button:hover,
+html:not([data-theme="dark"]) .azam-chat-launcher:hover,
+html:not([data-theme="dark"]) .azam-chat-form button:focus-visible,
+html:not([data-theme="dark"]) .azam-chat-launcher:focus-visible {
+  background: #f07a1a !important;
+  color: #241307 !important;
+  border-color: #f07a1a !important;
+}
+html:not([data-theme="dark"]) .azam-chat-close:hover,
+html:not([data-theme="dark"]) .azam-chat-close:focus-visible {
+  background: #fff1e5 !important;
+  color: #b94f08 !important;
+}
