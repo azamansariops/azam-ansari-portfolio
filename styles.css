@@ -2151,3 +2151,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .hero-linkedin { margin:12px 0 0; }
 }
 
+/* Expanded GCP platform operations case study */
+.case-study-expanded { grid-column: 1 / -1; grid-row: auto !important; gap: 19px; }
+.case-study-expanded > h3 { font-size: clamp(23px, 3vw, 31px) !important; max-width: 850px; }
+.case-study-expanded > .case-lead { max-width: 950px; font-size: 16px !important; }
+.case-study-block {
+  min-width: 0;
+  padding: 18px 19px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+.case-study-block > p { margin: 7px 0 0; color: var(--ink-2); font-size: 14px !important; line-height: 1.75 !important; }
+.case-study-block ul { margin: 10px 0 0; padding-left: 19px; color: var(--ink-2); }
+.case-study-block li { padding: 3px 0; font-size: 13.5px; line-height: 1.65; }
+.case-study-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.case-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 13px; }
+.case-flow > div { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.case-flow b { color: var(--accent); font-size: 12px; line-height: 1.4; }
+.case-flow small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.case-flow > i { color: var(--accent); font-size: 20px; font-style: normal; }
+.case-study-principle { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.case-study-principle strong { color: var(--accent); }
+@media(max-width:760px) {
+  .case-study-grid { grid-template-columns: 1fr; }
+  .case-study-block { padding: 15px; }
+  .case-flow { grid-template-columns: 1fr; }
+  .case-flow > i { transform: rotate(90deg); justify-self: center; line-height: 1; }
+  .case-study-expanded > .case-lead { font-size: 15px !important; }
+}

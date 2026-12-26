@@ -55,16 +55,95 @@
     <p class="section-desc">A closer look at the areas I work across. These summaries describe my responsibilities and reported team outcomes, without exposing customer or internal infrastructure details.</p>
   </div>
   <div class="case-grid">
-    <article class="case-card case-featured">
+    <article class="case-card case-featured case-study-expanded">
       <div class="case-topline"><span class="case-index">01</span><span class="case-type">CLOUD PLATFORM OPERATIONS</span><span class="case-status">GCP · GKE</span></div>
       <h3>Consistent operations across a multi-project GCP estate</h3>
-      <p class="case-lead">Support secure, reliable platform operations across 30+ GCP projects and teams in AMER, EMEA and APAC.</p>
-      <div class="case-columns">
-        <div><span class="case-label">SCOPE</span><p>GKE lifecycle and upgrades, IAM governance, network controls and centralized secrets management.</p></div>
-        <div><span class="case-label">ENGINEERING FOCUS</span><p>Use repeatable platform patterns, controlled change and operational checks instead of one-off infrastructure decisions.</p></div>
+      <p class="case-lead">I support secure and reliable platform operations across 30+ GCP projects, working with engineering teams across AMER, EMEA and APAC. The focus is to keep Kubernetes platforms dependable, infrastructure changes controlled and access aligned with security requirements.</p>
+
+      <div class="case-study-block">
+        <span class="case-label">PLATFORM CONTEXT</span>
+        <p>The environment is built around Google Cloud infrastructure and GKE-hosted workloads. My platform responsibilities span cluster lifecycle, infrastructure as code, CI/CD enablement, identity and access, network controls, secrets and production support. The goal is consistency across projects without treating every workload as identical.</p>
       </div>
-      <div class="case-tags"><span>GKE</span><span>IAM</span><span>Networking</span><span>Secret Manager</span><span>Global operations</span></div>
-      <div class="case-outcome"><strong>30+</strong><span>GCP projects supported</span></div>
+
+      <div class="case-study-block">
+        <span class="case-label">OPERATING MODEL OVERVIEW</span>
+        <div class="case-flow" aria-label="Illustrative platform operating model">
+          <div><b>GitLab CI/CD</b><small>Change and pipeline workflow</small></div>
+          <i>›</i>
+          <div><b>Terraform / Terragrunt</b><small>Reviewed infrastructure changes</small></div>
+          <i>›</i>
+          <div><b>Google Cloud</b><small>Project and network foundations</small></div>
+          <i>›</i>
+          <div><b>GKE platform</b><small>Cluster and workload operations</small></div>
+        </div>
+        <p class="case-footnote">Conceptual view of the platform responsibilities and tools. It is not a claim that every service shown is connected in one single pipeline.</p>
+      </div>
+
+      <div class="case-study-grid">
+        <div class="case-study-block">
+          <span class="case-label">01 · GKE LIFECYCLE & WORKLOAD HEALTH</span>
+          <p>Support cluster and node-pool lifecycle activities, version and upgrade planning, workload scheduling and production health. When a workload is unhealthy, I work from evidence: pod events, container state, resource requests and limits, node conditions, service endpoints and application logs.</p>
+          <ul>
+            <li>Check cluster and node readiness before changing workloads.</li>
+            <li>Investigate Pending, CrashLoopBackOff, ImagePullBackOff and failed scheduling through events and logs.</li>
+            <li>Validate rollout status, readiness probes, service discovery and resource pressure after changes.</li>
+          </ul>
+        </div>
+        <div class="case-study-block">
+          <span class="case-label">02 · TERRAFORM & CONTROLLED CHANGE</span>
+          <p>Use Terraform and Terragrunt to keep infrastructure definitions repeatable and reviewable. A change should be understood before it is applied, with the plan checked for unintended replacement, permission changes or network impact.</p>
+          <ul>
+            <li>Keep reusable infrastructure definitions in modules and environment configuration separate.</li>
+            <li>Review plan output and state implications before applying a change.</li>
+            <li>Keep state access controlled and avoid manual drift where possible.</li>
+          </ul>
+        </div>
+        <div class="case-study-block">
+          <span class="case-label">03 · IAM & SECURITY GOVERNANCE</span>
+          <p>Apply least-privilege thinking to project and workload access. The review considers which identity needs access, which resource it needs, which role is appropriate and whether the access can be narrowed.</p>
+          <ul>
+            <li>Review service-account permissions and avoid broad project-level grants when narrower access is suitable.</li>
+            <li>Separate human access from workload identity and service-to-service access patterns.</li>
+            <li>Use centralized secrets management rather than embedding credentials in source code or container images.</li>
+          </ul>
+        </div>
+        <div class="case-study-block">
+          <span class="case-label">04 · NETWORKING & CONNECTIVITY</span>
+          <p>Work with VPC and firewall controls that support required application communication while limiting unnecessary exposure. Connectivity troubleshooting follows the traffic path rather than assuming the application or cluster is at fault.</p>
+          <ul>
+            <li>Check source, destination, protocol, port and applicable firewall policy.</li>
+            <li>Validate routes, DNS resolution, load-balancer health and service endpoints.</li>
+            <li>Prefer explicitly required ingress and egress over broad allow rules.</li>
+          </ul>
+        </div>
+        <div class="case-study-block">
+          <span class="case-label">05 · SECRETS & DELIVERY</span>
+          <p>Support secure delivery practices across GitLab CI/CD and Google Cloud infrastructure. Pipeline identity, permissions and secret access should be scoped to the job and environment that need them.</p>
+          <ul>
+            <li>Keep credentials out of repository files and pipeline logs.</li>
+            <li>Restrict deployment permissions and separate non-production from production changes.</li>
+            <li>Validate the deployment result, not only whether the pipeline completed successfully.</li>
+          </ul>
+        </div>
+        <div class="case-study-block">
+          <span class="case-label">06 · PRODUCTION OPERATIONS</span>
+          <p>During an incident, establish impact and gather evidence before making changes. Coordinate with application and platform teams, mitigate safely, verify recovery and capture follow-up actions to reduce recurrence.</p>
+          <ul>
+            <li>Use metrics, logs, Kubernetes events and recent deployment history to narrow the fault domain.</li>
+            <li>Choose rollback, scaling or configuration correction based on evidence and risk.</li>
+            <li>Confirm service recovery and document the timeline, cause and preventive actions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-study-block case-study-principle">
+        <span class="case-label">HOW I APPROACH PLATFORM RELIABILITY</span>
+        <p><strong>Observe first. Change deliberately. Verify after.</strong> I start with the actual symptom and supporting telemetry, identify the layer responsible, make the smallest safe change, and verify the result at both infrastructure and application level. This avoids turning a production issue into a second incident.</p>
+      </div>
+
+      <div class="case-tags"><span>GCP</span><span>GKE</span><span>Terraform</span><span>Terragrunt</span><span>GitLab CI/CD</span><span>IAM</span><span>VPC & Firewall</span><span>Secret Manager</span><span>Production support</span></div>
+      <div class="case-outcome"><strong>30+</strong><span>GCP projects supported across globally distributed teams</span></div>
+      <p class="case-footnote">This case study describes the scope and engineering approach. It intentionally avoids customer names, internal topology, confidential configurations and unverified performance metrics.</p>
     </article>
     <article class="case-card">
       <div class="case-topline"><span class="case-index">02</span><span class="case-type">CLOUD SECURITY</span></div>
