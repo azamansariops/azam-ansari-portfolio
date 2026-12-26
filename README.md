@@ -40,3 +40,12 @@ Workers AI inference runs on Cloudflare and may incur usage charges. Check your 
 ## Visual theme refresh
 
 The portfolio now uses a premium charcoal, emerald and warm-white palette. The same stylesheet is included in both the project root and `public/` so the static asset deployment receives the updated theme. The existing content, layout, navigation, animations, and chatbot behavior are retained.
+
+
+## Portfolio showcase update
+
+- Added three recruiter-facing engineering case studies covering GCP platform operations, Wiz CNAPP remediation and Terraform/GitLab delivery.
+- Case-study outcomes use existing portfolio facts. The reported up-to-50% vulnerability reduction is explicitly described as a team outcome.
+- Added a direct LinkedIn profile link in the hero and Open Graph / social sharing metadata.
+- Renumbered sections and clarified that the interactive platform delivery model is a reference architecture, not a claim that every named service is connected in one deployed pipeline.
+- Added responsive case-study styling using the existing shared light/dark theme tokens.

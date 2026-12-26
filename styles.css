@@ -2114,3 +2114,40 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
 }
 
+
+
+/* Recruiter-facing engineering case studies */
+.hero-linkedin { display:inline-flex; align-items:center; margin-left:4px; color:var(--accent)!important; font-size:13px; font-weight:700; text-decoration:none; }
+.hero-linkedin:hover { text-decoration:underline; }
+.case-studies { padding-top:clamp(58px,8vw,104px)!important; padding-bottom:clamp(58px,8vw,104px)!important; }
+.case-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:34px; align-items:stretch; }
+.case-card { position:relative; display:flex; flex-direction:column; gap:15px; min-width:0; padding:clamp(20px,2.5vw,30px); background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:15px; box-shadow:var(--shadow); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.case-card:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:var(--shadow-hover); }
+.case-featured { grid-row:span 2; }
+.case-topline { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.case-index { display:inline-grid; place-items:center; width:29px; height:29px; border-radius:7px; background:var(--accent-soft); color:var(--accent); border:1px solid var(--line); font:700 12px "DM Mono",monospace; }
+.case-type,.case-label { color:var(--muted); font:700 10px "DM Mono",monospace; letter-spacing:.12em; }
+.case-status { margin-left:auto; color:var(--accent); background:var(--accent-soft); border:1px solid var(--line); border-radius:999px; padding:5px 9px; font:700 10px "DM Mono",monospace; }
+.case-card h3 { margin:4px 0 0; color:var(--ink); font-size:clamp(19px,2vw,23px)!important; line-height:1.25!important; }
+.case-lead { margin:0; color:var(--ink-2); font-size:15px!important; line-height:1.72!important; }
+.case-columns { display:grid; gap:14px; }
+.case-columns>div { border-top:1px solid var(--line); padding-top:12px; }
+.case-label { display:block; margin-bottom:5px; }
+.case-columns p { margin:0; color:var(--ink-2); font-size:14px!important; line-height:1.7!important; }
+.case-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; }
+.case-tags span { padding:6px 9px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); font:11px "DM Mono",monospace; }
+.case-outcome { display:flex; flex-direction:column; gap:2px; padding:15px 16px; border-radius:10px; background:var(--accent-soft); border:1px solid var(--line); }
+.case-outcome strong { color:var(--accent); font-size:26px; letter-spacing:-.04em; }
+.case-outcome span { color:var(--ink-2); font-size:13px; line-height:1.55; }
+.case-outcome-text strong { font-size:20px; }
+.case-footnote,.case-disclaimer { margin:0; color:var(--muted)!important; font-size:12px!important; line-height:1.6!important; }
+.case-disclaimer { margin-top:18px; }
+@media(max-width:760px) {
+  .case-grid { grid-template-columns:1fr; gap:13px; margin-top:24px; }
+  .case-featured { grid-row:auto; }
+  .case-card { padding:19px; }
+  .case-card h3 { font-size:19px!important; }
+  .case-lead { font-size:14.5px!important; }
+  .hero-linkedin { margin:12px 0 0; }
+}
+
