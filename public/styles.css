@@ -1329,3 +1329,57 @@ html:not([data-theme="dark"]) button:focus-visible {
   outline: 3px solid rgba(36,89,166,.42) !important;
   outline-offset: 3px;
 }
+
+
+
+/* Section index labels: explicit contrast in both themes (e.g. 06 / TECHNICAL TOOLKIT). */
+.section-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 30px;
+  color: #526781 !important;
+  border-bottom: 1px solid #dce4ef !important;
+}
+.section-label span:first-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 31px;
+  min-height: 25px;
+  padding: 3px 7px !important;
+  border: 1px solid #c8d7e9 !important;
+  border-radius: 4px !important;
+  background: #eaf1fb !important;
+  color: #173f70 !important;
+  font: 700 11px/1 "DM Mono", monospace !important;
+  letter-spacing: .04em !important;
+}
+.section-label span:last-child {
+  color: #29496f !important;
+  font: 600 10px/1.4 "DM Mono", monospace !important;
+  letter-spacing: .12em !important;
+}
+html[data-theme="dark"] .section-label {
+  color: #bdcbe0 !important;
+  border-bottom-color: #2d405a !important;
+}
+html[data-theme="dark"] .section-label span:first-child {
+  background: #1b3453 !important;
+  border-color: #45658b !important;
+  color: #dceaff !important;
+}
+html[data-theme="dark"] .section-label span:last-child {
+  color: #d0dced !important;
+}
+html[data-theme="dark"] .section-label:hover {
+  color: #eaf2fc !important;
+}
+html[data-theme="dark"] .section-label:hover span:first-child {
+  background: #24446d !important;
+  border-color: #75a5e2 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .section-label:hover span:last-child {
+  color: #ffffff !important;
+}
