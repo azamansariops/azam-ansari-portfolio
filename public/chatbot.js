@@ -47,7 +47,7 @@
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, history: history.slice(-8) })
+        body: JSON.stringify({ message, history: history.slice(-6) })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
@@ -57,7 +57,7 @@
       pending.querySelector('.azam-chat-bubble').textContent = reply;
       pending.classList.remove('pending');
       history.push({ role: 'assistant', content: reply });
-      if (history.length > 10) history.splice(0, history.length - 10);
+      if (history.length > 6) history.splice(0, history.length - 6);
     } catch (error) {
       pending.querySelector('.azam-chat-bubble').textContent = error.message.includes('Failed to fetch')
         ? 'I cannot reach the chat service right now. Please try again shortly.'

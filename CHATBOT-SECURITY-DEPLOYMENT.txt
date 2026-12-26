@@ -1,0 +1,31 @@
+STRICT CHATBOT SECURITY UPDATE - DEPLOYMENT NOTES
+
+Implemented in this package
+- Cloudflare native rate limiter: 5 requests per visitor IP per 60-second window.
+- The Worker uses CF-Connecting-IP and ignores caller-supplied forwarding headers.
+- Fail-closed behavior: missing or failing rate-limit binding returns HTTP 503; no AI call is made.
+- Rejects non-JSON content types, cross-origin Origin values, and Sec-Fetch-Site: cross-site requests. These are browser request safeguards, not authentication.
+- Reads request bodies with an 8 KB hard byte limit, including requests that omit or falsify Content-Length.
+- Validates JSON shape, requires a non-empty message, caps messages at 1,000 characters, and caps combined conversation input at 3,000 characters.
+- Accepts only user-role history entries. Browser-supplied assistant messages are discarded because they can be forged. Only the last three prior user turns are retained.
+- Caps model output at 220 tokens and lowers temperature to 0.25.
+- Same protections are applied to Worker and Pages Functions entry points.
+- Frontend history is reduced to six entries.
+
+Required deployment checks
+1. Deploy using the existing Cloudflare workflow. wrangler.jsonc sets CHAT_RATE_LIMITER to 5 requests per 60 seconds.
+2. Confirm the binding is present in the deployed Worker. Do not remove it; missing binding intentionally disables chat with HTTP 503.
+3. Verify a valid same-origin JSON request works and repeated requests are throttled with HTTP 429.
+4. Verify non-JSON requests return HTTP 415, cross-site requests return HTTP 403, and oversized bodies return HTTP 413.
+5. Keep all provider credentials in Cloudflare Worker secrets. Never put secrets in chatbot.js, HTML, or public configuration.
+
+Remaining protections to configure in Cloudflare
+- Turnstile is not enabled because a hostname-bound site key and secret key must be created in your Cloudflare account. For stronger bot resistance, create a Turnstile widget for the exact portfolio hostname, then require a valid Siteverify token server-side before every AI call.
+- Add Cloudflare WAF custom rules / bot protections for /api/chat and enable managed challenge where appropriate.
+- Configure provider usage alerts and account-level limits. The native Worker rate limiter is approximate and local to an edge location; it is not a strict global daily quota or guaranteed spend ceiling.
+- For a hard global daily request/spend budget, add a Durable Object-backed counter or an external billing/quota control. Do not treat per-IP rate limiting as a hard cost cap.
+
+Limitations
+- IP limits can affect multiple legitimate visitors behind one NAT or mobile carrier.
+- Origin and Fetch Metadata checks are not authentication; non-browser clients can forge headers. Turnstile and edge protections are still needed against determined automation.
+- No deployment or live endpoint test was performed while packaging.

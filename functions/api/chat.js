@@ -48,64 +48,95 @@ function json(data, status = 200) {
   });
 }
 
+async function readBoundedJson(request, maxBytes = 8192) {
+  const declared = Number(request.headers.get("Content-Length") || 0);
+  if (Number.isFinite(declared) && declared > maxBytes) throw new Error("BODY_TOO_LARGE");
+  if (!request.body) throw new Error("EMPTY_BODY");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("BODY_TOO_LARGE");
+      }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+}
+
 export async function onRequestPost({ request, env }) {
-  const origin = request.headers.get("Origin");
   const requestUrl = new URL(request.url);
+  const origin = request.headers.get("Origin");
+  const fetchSite = request.headers.get("Sec-Fetch-Site");
   if (origin) {
     try {
-      if (new URL(origin).host !== requestUrl.host) return json({ error: "Cross-origin requests are not allowed." }, 403);
+      if (new URL(origin).origin !== requestUrl.origin) return json({ error: "Cross-origin requests are not allowed." }, 403);
     } catch { return json({ error: "Invalid request origin." }, 403); }
   }
-
-  if (!env.AI || typeof env.AI.run !== "function") {
-    return json({ error: "The AI service is not configured yet. The site owner must add the Workers AI binding named AI and redeploy." }, 503);
+  if (fetchSite === "cross-site") return json({ error: "Cross-site requests are not allowed." }, 403);
+  if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+    return json({ error: "Content-Type must be application/json." }, 415);
   }
+  const clientIp = request.headers.get("CF-Connecting-IP");
+  if (!clientIp) return json({ error: "Unable to identify this request." }, 400);
+  if (!env.CHAT_RATE_LIMITER || typeof env.CHAT_RATE_LIMITER.limit !== "function") {
+    return json({ error: "Chat protection is not configured." }, 503);
+  }
+  try {
+    const { success } = await env.CHAT_RATE_LIMITER.limit({ key: clientIp });
+    if (!success) return json({ error: "Request limit reached. Please wait before trying again." }, 429);
+  } catch (error) {
+    console.error("Chat rate limiter unavailable", error instanceof Error ? error.message : "Unknown error");
+    return json({ error: "Chat is temporarily unavailable." }, 503);
+  }
+  if (!env.AI || typeof env.AI.run !== "function") return json({ error: "The AI service is not configured." }, 503);
 
   let body;
-  try { body = await request.json(); }
-  catch { return json({ error: "Request body must be valid JSON." }, 400); }
-
-  const message = typeof body?.message === "string" ? body.message.trim() : "";
-  if (!message) return json({ error: "Please enter a question." }, 400);
-  if (message.length > 1200) return json({ error: "Please keep your question under 1,200 characters." }, 413);
-
-  const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
-  const safeHistory = history
-    .filter(item => item && ["user", "assistant"].includes(item.role) && typeof item.content === "string")
-    .map(item => ({ role: item.role, content: item.content.slice(0, 1200) }));
-  // Ensure the current user message is present once at the end of the conversation.
-  if (!safeHistory.length || safeHistory[safeHistory.length - 1].role !== "user" || safeHistory[safeHistory.length - 1].content !== message) {
-    safeHistory.push({ role: "user", content: message });
+  try { body = await readBoundedJson(request); }
+  catch (error) {
+    if (error?.message === "BODY_TOO_LARGE") return json({ error: "Request is too large." }, 413);
+    return json({ error: "Request body must be valid JSON." }, 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid request format." }, 400);
+  const message = typeof body.message === "string" ? body.message.trim() : "";
+  if (!message) return json({ error: "Please enter a question." }, 400);
+  if (message.length > 1000) return json({ error: "Please keep your question under 1,000 characters." }, 413);
+  if (body.history !== undefined && !Array.isArray(body.history)) return json({ error: "Invalid conversation history." }, 400);
 
-  const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
-    ...safeHistory.map(item => ({
-      role: item.role === "assistant" ? "assistant" : "user",
-      content: item.content
-    }))
-  ];
+  // Treat all browser-supplied history as untrusted. Keep only recent user turns;
+  // never accept assistant messages that could be forged to steer the model.
+  const safeHistory = (Array.isArray(body.history) ? body.history : [])
+    .filter(item => item && item.role === "user" && typeof item.content === "string")
+    .slice(-3)
+    .map(item => ({ role: "user", content: item.content.trim().slice(0, 1000) }))
+    .filter(item => item.content && item.content !== message);
+  safeHistory.push({ role: "user", content: message });
+  const totalChars = safeHistory.reduce((sum, item) => sum + item.content.length, 0);
+  if (totalChars > 3000) return json({ error: "Conversation is too long. Start a new chat." }, 413);
 
+  const messages = [ { role: "system", content: SYSTEM_PROMPT }, ...safeHistory ];
   try {
     const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
       messages,
-      max_tokens: 700,
-      temperature: 0.35,
+      max_tokens: 220,
+      temperature: 0.25,
       chat_template_kwargs: { enable_thinking: false }
     });
-    // Workers AI chat models return an OpenAI-style choices/message/content object.
-    // Keep the response-field fallback for model/API compatibility.
     const reply = (
-      typeof result?.choices?.[0]?.message?.content === "string"
-        ? result.choices[0].message.content
-        : typeof result?.response === "string"
-          ? result.response
-          : typeof result?.result?.response === "string"
-            ? result.result.response
-            : ""
+      typeof result?.choices?.[0]?.message?.content === "string" ? result.choices[0].message.content :
+      typeof result?.response === "string" ? result.response :
+      typeof result?.result?.response === "string" ? result.result.response : ""
     ).trim();
     if (!reply) {
-      // Log structure only, never prompts or generated content, to aid production diagnosis.
       console.error("Workers AI returned no text content", {
         model: "@cf/google/gemma-4-26b-a4b-it",
         resultKeys: result && typeof result === "object" ? Object.keys(result) : [],
@@ -116,6 +147,6 @@ export async function onRequestPost({ request, env }) {
     return json({ reply });
   } catch (error) {
     console.error("Workers AI request failed", error instanceof Error ? error.message : "Unknown error");
-    return json({ error: "The AI service is temporarily unavailable. Please try again later." }, 502);
+    return json({ error: "The AI service is temporarily unavailable." }, 502);
   }
 }
