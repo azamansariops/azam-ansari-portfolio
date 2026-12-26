@@ -85,10 +85,29 @@ export async function onRequestPost({ request, env }) {
       temperature: 0.35,
       chat_template_kwargs: { enable_thinking: false }
     });
-    const reply = typeof result?.response === "string" ? result.response.trim() : "";
-    if (!reply) return json({ error: "The AI service returned an empty answer. Please try again." }, 502);
+    // Workers AI chat models return an OpenAI-style choices/message/content object.
+    // Keep the response-field fallback for model/API compatibility.
+    const reply = (
+      typeof result?.choices?.[0]?.message?.content === "string"
+        ? result.choices[0].message.content
+        : typeof result?.response === "string"
+          ? result.response
+          : typeof result?.result?.response === "string"
+            ? result.result.response
+            : ""
+    ).trim();
+    if (!reply) {
+      // Log structure only, never prompts or generated content, to aid production diagnosis.
+      console.error("Workers AI returned no text content", {
+        model: "@cf/google/gemma-4-26b-a4b-it",
+        resultKeys: result && typeof result === "object" ? Object.keys(result) : [],
+        choiceCount: Array.isArray(result?.choices) ? result.choices.length : 0
+      });
+      return json({ error: "The AI model did not return text. Please try again shortly." }, 502);
+    }
     return json({ reply });
   } catch (error) {
+    console.error("Workers AI request failed", error instanceof Error ? error.message : "Unknown error");
     return json({ error: "The AI service is temporarily unavailable. Please try again later." }, 502);
   }
 }
