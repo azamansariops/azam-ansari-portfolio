@@ -22,7 +22,7 @@
       if (icon) icon.textContent = isDark ? '☀' : '☾';
       if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
     }
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1220' : '#ffffff');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#071923' : '#f4f8f9');
     if (persist) {
       try { localStorage.setItem('azam-portfolio-theme', theme); } catch {}
     }

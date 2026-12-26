@@ -1383,3 +1383,734 @@ html[data-theme="dark"] .section-label:hover span:first-child {
 html[data-theme="dark"] .section-label:hover span:last-child {
   color: #ffffff !important;
 }
+
+
+
+/* ==========================================================
+   WIZ-INSPIRED DESIGN SYSTEM
+   One palette, two coherent themes, shared interaction rules.
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+  --page: #f2f6f8;
+  --page-alt: #eaf1f4;
+  --surface: #ffffff;
+  --surface-2: #f6f9fa;
+  --surface-3: #eaf1f3;
+  --ink: #142b3a;
+  --ink-2: #385364;
+  --muted: #607786;
+  --faint: #778d99;
+  --line: #d6e1e6;
+  --line-strong: #b9cbd3;
+  --accent: #087f78;
+  --accent-2: #0a9b8e;
+  --accent-soft: #e0f3ef;
+  --lime: #6c9e27;
+  --lime-soft: #edf5df;
+  --link: #087f78;
+  --shadow: 0 10px 30px rgba(19, 48, 63, .07);
+  --shadow-hover: 0 16px 36px rgba(19, 48, 63, .12);
+  --focus: rgba(8, 127, 120, .35);
+  --radius: 14px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b1722;
+  --page-alt: #0e1d2a;
+  --surface: #122433;
+  --surface-2: #172c3c;
+  --surface-3: #1b3444;
+  --ink: #edf5f7;
+  --ink-2: #c4d5dc;
+  --muted: #a0b5bf;
+  --faint: #829ba7;
+  --line: #294252;
+  --line-strong: #3a5969;
+  --accent: #55d6c5;
+  --accent-2: #78e4d4;
+  --accent-soft: #173d43;
+  --lime: #b6ed69;
+  --lime-soft: #2a3d2b;
+  --link: #75dfd0;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .22);
+  --shadow-hover: 0 18px 42px rgba(0, 0, 0, .32);
+  --focus: rgba(85, 214, 197, .4);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+  font-family: "DM Sans", "Manrope", sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  letter-spacing: .005em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent-soft); color: var(--ink); }
+a { color: var(--link); }
+p { color: var(--ink-2); }
+h1, h2, h3, h4, strong, b { color: var(--ink); }
+h1, h2, h3 { letter-spacing: -.035em; }
+h1 { line-height: 1.08 !important; }
+h2 { font-size: clamp(2rem, 3.5vw, 3.25rem) !important; line-height: 1.12 !important; }
+h3 { line-height: 1.25 !important; }
+em { color: var(--accent) !important; font-style: normal; }
+.mono, code, .section-label, .availability, .hero-facts span {
+  font-family: "DM Mono", monospace !important;
+}
+.mono, .eyebrow, .section-kicker { color: var(--muted) !important; }
+.section-kicker, .eyebrow { font-size: 12px !important; letter-spacing: .14em !important; }
+.section-label {
+  color: var(--muted) !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 12px !important;
+  letter-spacing: .13em !important;
+}
+.section-label span:first-child {
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--accent) !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  min-width: 34px !important;
+  min-height: 28px !important;
+}
+.section-label span:last-child { color: var(--ink-2) !important; font-size: 12px !important; }
+
+.topbar {
+  background: color-mix(in srgb, var(--page) 92%, transparent) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 3px 16px rgba(0,0,0,.035) !important;
+  backdrop-filter: blur(14px) !important;
+}
+.logo, .logo small, .nav a, .theme-toggle, .menu-toggle { color: var(--ink) !important; }
+.logo-symbol { color: var(--accent) !important; }
+.logo small { opacity: .78; }
+.nav a { font-size: 14px !important; font-weight: 600 !important; }
+.nav a:hover, .nav a:focus-visible { color: var(--accent) !important; }
+.theme-toggle, .menu-toggle {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 9px !important;
+  min-height: 40px;
+}
+.nav-contact { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+
+.ambient-grid { opacity: .12 !important; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px) !important; }
+.glow { opacity: .08 !important; filter: blur(90px) !important; }
+.hero { color: var(--ink) !important; }
+.availability {
+  display: inline-flex !important;
+  align-items: center;
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 999px !important;
+  padding: 8px 13px !important;
+  font-size: 12px !important;
+  letter-spacing: .08em !important;
+}
+.availability i, .portrait-caption i, .arch-top i, .incident-live i { background: var(--lime) !important; box-shadow: 0 0 0 4px var(--lime-soft) !important; }
+.hero h1 { color: var(--ink) !important; font-size: clamp(3rem, 6vw, 5.4rem) !important; }
+.hero h1 span { color: var(--accent) !important; }
+.hero-intro { color: var(--ink-2) !important; font-size: 17px !important; line-height: 1.75 !important; max-width: 650px; }
+.hero-facts { border-top: 1px solid var(--line) !important; }
+.hero-facts strong { color: var(--accent) !important; font-size: clamp(1.35rem, 2vw, 1.9rem) !important; }
+.hero-facts span { color: var(--muted) !important; font-size: 11px !important; letter-spacing: .09em; }
+.hero-scroll { color: var(--muted) !important; font-size: 11px !important; }
+.portrait-orbit { border-color: var(--accent) !important; opacity: .35; }
+.hero-portrait { border: 5px solid var(--surface) !important; box-shadow: var(--shadow) !important; }
+.portrait-code-card {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow) !important;
+}
+.portrait-code-head { color: var(--ink) !important; border-bottom-color: var(--line) !important; }
+.portrait-code-card code { color: var(--ink-2) !important; font-size: 12px !important; line-height: 1.9 !important; }
+.portrait-code-card code span { color: var(--accent) !important; }
+.portrait-caption { color: var(--muted) !important; font-size: 11px !important; }
+
+.ticker {
+  background: var(--surface-2) !important;
+  color: var(--muted) !important;
+  border-block: 1px solid var(--line) !important;
+  font-size: 12px !important;
+}
+.ticker b { color: var(--lime) !important; }
+
+.section, .architecture-section { color: var(--ink) !important; }
+.profile-grid, .section-heading { color: var(--ink) !important; }
+.profile-copy p, .section-desc, .architecture-note { color: var(--ink-2) !important; font-size: 15.5px !important; line-height: 1.8 !important; }
+.profile-principle, .ops-principle {
+  background: var(--accent-soft) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--accent) !important;
+  border-radius: 10px !important;
+  padding: 17px 20px !important;
+}
+.profile-principle span { color: var(--accent) !important; font-size: 11px !important; letter-spacing: .12em; }
+
+.architecture-shell, .incident-board, .command-box, .ops-principle,
+.ecosystem-card, .security-card, .credential, .career-item,
+.career-body, .skill-groups > div, .stage-detail, .incident-detail,
+.credential.education, .azam-chat-panel, .azam-chat-messages {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+}
+.arch-top, .arch-bottom, .console-head, .console-foot, .incident-rail {
+  background: var(--surface-2) !important;
+  color: var(--muted) !important;
+  border-color: var(--line) !important;
+}
+.arch-top span, .arch-bottom span, .feedback-line span { color: var(--muted) !important; font-size: 12px !important; }
+.pipeline { gap: 10px !important; }
+.pipe-node, .replay, .incident-step, .skill-item, .tech-chip {
+  background: var(--surface-2) !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+}
+.pipe-node b { color: var(--ink) !important; font-size: 14px !important; }
+.pipe-node small { color: var(--muted) !important; font-size: 12px !important; }
+.pipe-num { color: var(--muted) !important; }
+.pipe-icon { background: var(--accent-soft) !important; color: var(--accent) !important; border-radius: 9px !important; }
+.pipe-node.active { background: var(--accent-soft) !important; border-color: var(--accent) !important; box-shadow: inset 0 0 0 1px var(--accent) !important; }
+.pipe-node.active b, .pipe-node.active .pipe-num { color: var(--accent) !important; }
+.stage-detail h3, .incident-detail h3 { color: var(--ink) !important; font-size: 20px !important; }
+.stage-detail p, .incident-detail p { color: var(--ink-2) !important; font-size: 15px !important; }
+.detail-tags span, .mini-tags span, .career-tags span, .career-title span {
+  background: var(--surface-3) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+}
+.architecture-note { margin-top: 16px !important; }
+
+.ecosystem-card, .security-card, .credential, .career-item, .skill-groups > div {
+  padding: 22px !important;
+}
+.ecosystem-type, .security-head .mono, .security-flow, .career-date, .rail-label {
+  color: var(--muted) !important;
+  font-size: 11px !important;
+  letter-spacing: .1em !important;
+}
+.ecosystem-card h3, .security-card h3, .credential h3, .career-title, .skill-groups h3 { color: var(--ink) !important; font-size: 19px !important; }
+.ecosystem-card p, .security-card p, .credential p, .career-body p, .skill-groups p { color: var(--ink-2) !important; font-size: 15px !important; line-height: 1.75 !important; }
+.ecosystem-logo, .security-mark, .credential-icon {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+}
+.security-mark { font-weight: 800 !important; }
+.security-flow span { color: var(--accent) !important; }
+.wiz { border-top: 3px solid var(--lime) !important; }
+.cyderes, .sentinel { border-top: 3px solid var(--accent) !important; }
+.credential, .career-item { border-left: 3px solid var(--line-strong) !important; }
+.career-title span { margin-left: 6px; }
+.skill-item, .tech-chip { font-size: 14px !important; padding: 9px 12px !important; }
+.skill-groups h3 { margin-bottom: 14px !important; }
+
+.incident-board { overflow: hidden; }
+.incident-rail { border-right: 1px solid var(--line) !important; }
+.incident-step { color: var(--ink-2) !important; font-size: 14px !important; text-align: left; }
+.incident-step.active { background: var(--accent-soft) !important; color: var(--accent) !important; border-color: var(--accent) !important; }
+.incident-step:hover { background: var(--surface-3) !important; color: var(--accent) !important; }
+.incident-detail-top, .incident-guardrail { color: var(--muted) !important; }
+.incident-live { color: var(--lime) !important; }
+.command-box { background: var(--surface-2) !important; overflow: hidden; }
+.command-box code { color: var(--accent) !important; font-size: 13px !important; }
+.command-box button { background: var(--accent) !important; color: #fff !important; border-radius: 7px !important; }
+
+.btn, .btn-primary, .btn-quiet, .nav-contact, .azam-chat-launcher, .azam-chat-form button {
+  min-height: 44px;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+.btn-primary, .nav-contact, .azam-chat-launcher, .azam-chat-form button {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 20%, transparent) !important;
+}
+.btn-quiet {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+.btn-primary:hover, .nav-contact:hover, .azam-chat-launcher:hover, .azam-chat-form button:hover {
+  background: var(--lime) !important;
+  border-color: var(--lime) !important;
+  color: #142315 !important;
+  transform: translateY(-2px) !important;
+}
+.btn-quiet:hover, .theme-toggle:hover, .menu-toggle:hover, .replay:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-1px) !important;
+}
+
+.contact-section { background: var(--page-alt) !important; color: var(--ink) !important; border-top: 1px solid var(--line) !important; }
+.contact-inner, .contact-links { color: var(--ink) !important; }
+.contact-links a, .footer a { color: var(--link) !important; }
+.contact-links a:hover, .footer a:hover { color: var(--accent-2) !important; text-decoration: underline !important; }
+.footer {
+  background: var(--page) !important;
+  color: var(--muted) !important;
+  border-top: 1px solid var(--line) !important;
+}
+.footer *, .footer p { color: var(--muted) !important; }
+.footer a:hover { color: var(--accent) !important; }
+
+.azam-chat-panel {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+.azam-chat-header { background: var(--surface-2) !important; color: var(--ink) !important; border-bottom: 1px solid var(--line) !important; }
+.azam-chat-heading, .azam-chat-header * { color: inherit !important; }
+.azam-chat-messages { background: var(--page) !important; }
+.azam-chat-message, .azam-chat-message p { color: var(--ink-2) !important; font-size: 14px !important; line-height: 1.65 !important; }
+.azam-chat-bubble { background: var(--surface-2) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
+.azam-chat-bubble.user { background: var(--accent-soft) !important; color: var(--ink) !important; border-color: var(--line-strong) !important; }
+.azam-chat-form { background: var(--surface) !important; border-top: 1px solid var(--line) !important; }
+.azam-chat-form textarea { background: var(--surface-2) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; font-size: 14px !important; }
+.azam-chat-suggestions button { background: var(--surface-2) !important; color: var(--ink-2) !important; border: 1px solid var(--line) !important; }
+
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 3px !important;
+}
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Global hover contract: subtle surface tint, readable text, visible border.
+   Primary actions retain the lime highlight; cards never invert to black. */
+.ecosystem-card:hover, .security-card:hover, .credential:hover,
+.career-item:hover, .skill-groups > div:hover, .stage-detail:hover,
+.architecture-shell:hover, .incident-board:hover {
+  background: var(--surface) !important;
+  border-color: var(--accent) !important;
+  box-shadow: var(--shadow-hover) !important;
+  transform: translateY(-2px);
+}
+.pipe-node:hover, .incident-step:hover, .skill-item:hover, .tech-chip:hover,
+.detail-tags span:hover, .mini-tags span:hover, .career-tags span:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.logo:hover, .nav a:hover, .contact-links a:hover { color: var(--accent) !important; }
+html:not([data-theme="dark"]) .hero-console,
+html:not([data-theme="dark"]) .console-head,
+html:not([data-theme="dark"]) .console-foot { background: var(--surface-2) !important; }
+html[data-theme="dark"] .hero-console,
+html[data-theme="dark"] .console-head,
+html[data-theme="dark"] .console-foot { background: var(--surface-2) !important; }
+html[data-theme="dark"] .portrait-code-card { background: var(--surface) !important; }
+html[data-theme="dark"] .portrait-code-card *,
+html[data-theme="dark"] .portrait-code-head { color: var(--ink-2) !important; }
+html[data-theme="dark"] .portrait-code-card code span { color: var(--accent) !important; }
+html[data-theme="dark"] .btn-primary, html[data-theme="dark"] .nav-contact,
+html[data-theme="dark"] .azam-chat-launcher, html[data-theme="dark"] .azam-chat-form button {
+  color: #071b1a !important;
+}
+html[data-theme="dark"] .btn-primary:hover, html[data-theme="dark"] .nav-contact:hover,
+html[data-theme="dark"] .azam-chat-launcher:hover, html[data-theme="dark"] .azam-chat-form button:hover {
+  color: #142315 !important;
+}
+@media (max-width: 760px) {
+  body { font-size: 15.5px !important; }
+  .hero-intro { font-size: 16px !important; }
+  .profile-copy p, .section-desc, .ecosystem-card p, .security-card p,
+  .credential p, .career-body p, .skill-groups p { font-size: 15px !important; }
+  .section-label { font-size: 11px !important; }
+  .section-label span:last-child { font-size: 11px !important; }
+  .ecosystem-card, .security-card, .credential, .career-item, .skill-groups > div { padding: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+
+/* ==========================================================
+   FINAL VISUAL SYSTEM - WIZ-INSPIRED
+   Unified page surfaces, cards, typography and interaction.
+   ========================================================== */
+:root {
+  color-scheme: light;
+  --page: #f4f8f9;
+  --page-alt: #edf4f5;
+  --surface: #ffffff;
+  --surface-2: #f7fafb;
+  --surface-3: #eaf2f3;
+  --ink: #102b38;
+  --ink-2: #365461;
+  --muted: #526e7a;
+  --faint: #69838d;
+  --line: #d5e2e5;
+  --line-strong: #b8cbd0;
+  --accent: #087f78;
+  --accent-2: #07998d;
+  --accent-soft: #e0f3ef;
+  --status: #6f9d31;
+  --status-soft: #edf5df;
+  --shadow: 0 8px 24px rgba(16, 43, 56, .055);
+  --shadow-hover: 0 12px 28px rgba(16, 43, 56, .10);
+  --focus: rgba(8, 127, 120, .32);
+  --radius: 13px;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #071923;
+  --page-alt: #0a202b;
+  --surface: #102a36;
+  --surface-2: #153341;
+  --surface-3: #1a3b48;
+  --ink: #edf7f7;
+  --ink-2: #c5d9dc;
+  --muted: #a5bdc2;
+  --faint: #87a4ab;
+  --line: #294753;
+  --line-strong: #3c626d;
+  --accent: #45d6c2;
+  --accent-2: #72e5d4;
+  --accent-soft: #153e42;
+  --status: #b7e66d;
+  --status-soft: #2c402b;
+  --shadow: 0 10px 28px rgba(0, 0, 0, .20);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, .28);
+  --focus: rgba(69, 214, 194, .42);
+}
+
+/* Page-level backgrounds: the same rhythm in both themes. */
+html, body { background: var(--page) !important; color: var(--ink) !important; }
+body {
+  font-size: 16px !important;
+  line-height: 1.72 !important;
+  letter-spacing: .005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.hero, #profile, #security, #experience, #skills, .contact-section, .footer {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.architecture-section, .ops-section, .skill-section, .ticker {
+  background: var(--page-alt) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.ops-section {
+  background: var(--page-alt) !important;
+  background-image: none !important;
+  border-block: 1px solid var(--line) !important;
+}
+.architecture-section {
+  background: var(--page-alt) !important;
+  background-image: none !important;
+}
+.contact-section {
+  background: var(--page-alt) !important;
+  border-top: 1px solid var(--line) !important;
+}
+.footer { background: var(--page) !important; border-top: 1px solid var(--line) !important; }
+
+/* Text hierarchy: readable on mobile and at normal zoom. */
+h1, h2, h3, h4, strong, b { color: var(--ink) !important; }
+h1 { font-size: clamp(2.8rem, 6vw, 5.2rem) !important; line-height: 1.06 !important; letter-spacing: -.045em !important; }
+h2 { font-size: clamp(1.95rem, 3.5vw, 3.1rem) !important; line-height: 1.14 !important; letter-spacing: -.035em !important; }
+h3 { font-size: 19px !important; line-height: 1.3 !important; }
+p, .profile-copy p, .section-desc, .architecture-note,
+.ecosystem-card p, .security-card p, .credential p,
+.career-body p, .skill-groups p, .stage-detail p, .incident-detail p {
+  color: var(--ink-2) !important;
+  font-size: 15.5px !important;
+  line-height: 1.75 !important;
+}
+.hero-intro { color: var(--ink-2) !important; font-size: 16.5px !important; line-height: 1.75 !important; }
+.mono, .eyebrow, .section-kicker, .rail-label, .career-date,
+.ecosystem-type, .security-flow, .security-head .mono {
+  color: var(--muted) !important;
+}
+.section-kicker, .eyebrow { font-size: 12px !important; letter-spacing: .13em !important; }
+.section-label {
+  color: var(--muted) !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 12px !important;
+  letter-spacing: .12em !important;
+  padding-bottom: 12px !important;
+}
+.section-label span:first-child {
+  display: inline-grid !important;
+  place-items: center !important;
+  min-width: 34px !important;
+  min-height: 28px !important;
+  border-radius: 6px !important;
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--accent) !important;
+  font-size: 12px !important;
+}
+.section-label span:last-child { color: var(--ink-2) !important; font-size: 12px !important; }
+em { color: var(--accent) !important; font-style: normal !important; }
+
+/* Navigation and hero. */
+.topbar {
+  background: color-mix(in srgb, var(--page) 94%, transparent) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.035) !important;
+  backdrop-filter: blur(14px) !important;
+}
+.logo, .logo small, .nav a, .theme-toggle, .menu-toggle { color: var(--ink) !important; }
+.logo-symbol, .nav a:hover, .nav a:focus-visible { color: var(--accent) !important; }
+.nav a { font-size: 13px !important; font-weight: 650 !important; }
+.theme-toggle, .menu-toggle {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 8px !important;
+  min-height: 40px !important;
+}
+.availability {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  padding: 7px 12px !important;
+}
+.hero h1 { color: var(--ink) !important; }
+.hero h1 span { color: var(--accent) !important; }
+.hero-facts { border-top: 1px solid var(--line) !important; }
+.hero-facts strong { color: var(--accent) !important; font-size: 25px !important; }
+.hero-facts span { color: var(--muted) !important; font-size: 12px !important; }
+.ambient-grid { opacity: .10 !important; }
+.glow { opacity: .06 !important; }
+
+/* All major panels share one surface definition. */
+.architecture-shell, .incident-board, .command-box, .ops-principle,
+.ecosystem-card, .security-card, .credential, .career-item, .career-body,
+.skill-groups > div, .stage-detail, .incident-detail,
+.azam-chat-panel, .azam-chat-messages {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+}
+.arch-top, .arch-bottom, .console-head, .console-foot, .incident-rail {
+  background: var(--surface-2) !important;
+  color: var(--muted) !important;
+  border-color: var(--line) !important;
+}
+.arch-top span, .arch-bottom span, .feedback-line span,
+.architecture-note { color: var(--muted) !important; }
+.pipe-node, .incident-step, .skill-item, .tech-chip, .replay {
+  background: var(--surface-2) !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 9px !important;
+}
+.pipe-node b, .pipe-node small { color: var(--ink) !important; }
+.pipe-node small { font-size: 12px !important; }
+.pipe-icon, .ecosystem-logo, .security-mark, .credential-icon {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 9px !important;
+}
+.pipe-node.active, .incident-step.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  box-shadow: inset 0 0 0 1px var(--accent) !important;
+}
+.pipe-node.active b, .pipe-node.active small { color: var(--accent) !important; }
+.stage-detail h3, .incident-detail h3 { color: var(--ink) !important; font-size: 20px !important; }
+.detail-tags span, .mini-tags span, .career-tags span, .career-title span {
+  background: var(--surface-3) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+}
+.ecosystem-card, .security-card, .credential, .career-item, .skill-groups > div {
+  padding: 21px !important;
+}
+.ecosystem-card h3, .security-card h3, .credential h3,
+.career-title h3, .skill-groups h3 { color: var(--ink) !important; font-size: 19px !important; }
+.security-flow span { color: var(--accent) !important; }
+.wiz { border-top: 3px solid var(--status) !important; }
+.cyderes, .sentinel { border-top: 3px solid var(--accent) !important; }
+
+/* Production operations: explicitly remove the old olive/green gradient. */
+#operations, #operations.ops-section {
+  background: var(--page-alt) !important;
+  background-image: none !important;
+}
+#operations .incident-board {
+  display: grid;
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  overflow: hidden;
+}
+#operations .incident-rail {
+  background: var(--surface-2) !important;
+  border-right: 1px solid var(--line) !important;
+}
+#operations .incident-step {
+  background: transparent !important;
+  color: var(--ink-2) !important;
+  border: 1px solid transparent !important;
+  text-align: left;
+}
+#operations .incident-step:hover,
+#operations .incident-step:focus-visible,
+#operations .incident-step.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: none !important;
+}
+#operations .incident-step b,
+#operations .incident-step small { color: inherit !important; }
+#operations .incident-step small { font-size: 12px !important; opacity: .9; }
+#operations .incident-detail { background: var(--surface) !important; }
+#operations .incident-detail-top { color: var(--muted) !important; font-size: 12px !important; }
+#operations .incident-live { color: var(--status) !important; }
+#operations .command-box {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  padding: 14px !important;
+}
+#operations .command-box code { color: var(--accent) !important; font-size: 13px !important; line-height: 1.8 !important; }
+#operations .command-box button {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--accent) !important;
+  border-radius: 7px !important;
+}
+#operations .incident-guardrail {
+  background: var(--status-soft) !important;
+  color: var(--ink-2) !important;
+  border-left: 3px solid var(--status) !important;
+  border-radius: 7px !important;
+  padding: 12px 14px !important;
+  font-size: 14px !important;
+}
+#operations .incident-guardrail b { color: var(--status) !important; }
+#operations .ops-principle {
+  background: var(--accent-soft) !important;
+  border-left: 3px solid var(--accent) !important;
+  color: var(--ink) !important;
+}
+#operations .ops-principle strong { color: var(--ink) !important; }
+#operations .ops-principle > span { color: var(--ink-2) !important; font-size: 13px !important; }
+
+/* Cards and controls: no dark hover fill in light mode, no green wash in dark mode. */
+.ecosystem-card:hover, .security-card:hover, .credential:hover,
+.career-item:hover, .skill-groups > div:hover, .stage-detail:hover,
+.architecture-shell:hover, .incident-board:hover {
+  background: var(--surface) !important;
+  border-color: var(--accent) !important;
+  box-shadow: var(--shadow-hover) !important;
+  transform: translateY(-2px);
+}
+.pipe-node:hover, .incident-step:hover, .skill-item:hover, .tech-chip:hover,
+.replay:hover, .detail-tags span:hover, .mini-tags span:hover,
+.career-tags span:hover, .theme-toggle:hover, .menu-toggle:hover, .btn-quiet:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.btn, .btn-primary, .btn-quiet, .nav-contact, .azam-chat-launcher, .azam-chat-form button {
+  min-height: 44px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease !important;
+}
+.btn-primary, .nav-contact, .azam-chat-launcher, .azam-chat-form button {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 18%, transparent) !important;
+}
+.btn-quiet {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+.btn-primary:hover, .nav-contact:hover, .azam-chat-launcher:hover, .azam-chat-form button:hover {
+  background: var(--status) !important;
+  color: #142313 !important;
+  border-color: var(--status) !important;
+  transform: translateY(-1px) !important;
+}
+.contact-links a, .footer a { color: var(--accent) !important; }
+.footer *, .footer p { color: var(--muted) !important; }
+
+/* Chat interface uses the same palette and legible type sizes. */
+.azam-chat-header, .azam-chat-form {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.azam-chat-messages { background: var(--page) !important; }
+.azam-chat-message, .azam-chat-message p {
+  color: var(--ink-2) !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+}
+.azam-chat-bubble, .azam-chat-form textarea, .azam-chat-suggestions button {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+
+/* Focus visibility and small-screen typography. */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 760px) {
+  body { font-size: 15.5px !important; }
+  .hero-intro { font-size: 16px !important; }
+  p, .profile-copy p, .section-desc, .architecture-note,
+  .ecosystem-card p, .security-card p, .credential p,
+  .career-body p, .skill-groups p, .stage-detail p, .incident-detail p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+  .section-label, .section-label span:last-child { font-size: 12px !important; }
+  .section-kicker, .eyebrow, .rail-label, .career-date { font-size: 11.5px !important; }
+  .ecosystem-card, .security-card, .credential, .career-item, .skill-groups > div { padding: 17px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
