@@ -1,14 +1,37 @@
-# Azam Ansari Portfolio
+# Azam Ansari Portfolio + AI Chatbot
 
-Static HTML/CSS/JavaScript portfolio designed for Cloudflare Pages.
+This package adds an AI chatbot to the supplied static portfolio while retaining its existing design and content. The recommended deployment is **Cloudflare Workers with Static Assets**, matching the `workers.dev` URL supplied for the live portfolio.
 
-## Deploy
-1. Upload the contents of this folder to the root of a GitHub repository.
-2. In Cloudflare, create a Pages project and connect the repository.
-3. Set production branch to `main`.
-4. Framework preset: `None`.
-5. Build command: leave blank.
-6. Build output directory: `/`.
-7. Deploy.
+## Deploy to the existing Cloudflare Worker
 
-No build step or server-side runtime is required. Update the contact details or profile content in `index.html` if needed before publishing.
+1. Back up the current repository before changing files.
+2. Extract this ZIP and copy the CONTENTS of `azam-ansari-portfolio-main/` into the root of the GitHub repository (do not add an extra nested folder).
+3. The Worker entrypoint is `worker.js`; the static website is in `public/`. `wrangler.jsonc` configures static assets and the Workers AI binding.
+4. In Cloudflare Dashboard, open **Workers & Pages → your Worker → Settings → Bindings**. Add **Workers AI** with the variable name exactly `AI`.
+5. Deploy using the repository's existing CI/CD workflow, or from a local terminal with Wrangler: `npx wrangler deploy`.
+6. Open the `workers.dev` site and test the floating **Ask Azam AI** button. The API endpoint is same-origin: `POST /api/chat`.
+
+If deploying with Wrangler from a local terminal, authenticate first with `npx wrangler login`. Confirm the Worker name and deployment target before running `npx wrangler deploy`.
+
+## Project layout
+
+- `worker.js`: API handler and static asset fallback.
+- `public/`: static portfolio files served by Cloudflare Workers Static Assets.
+- `functions/api/chat.js`: equivalent Cloudflare Pages Function handler if you choose to deploy this project as Pages instead.
+- `chatbot.js` and chatbot styles: browser chat widget.
+
+## If the project is actually Cloudflare Pages
+
+The original uploaded README described Cloudflare Pages. For Pages, set the build output directory to `public`, keep `functions/api/chat.js` in the project root, add the Workers AI binding named `AI` under **Settings → Bindings**, and redeploy. Use the Pages deployment flow rather than `wrangler deploy` for the Worker entrypoint.
+
+## Safeguards
+
+- The backend uses `@cf/google/gemma-4-26b-a4b-it` through the chat-messages API. The previously used Llama 3.1 8B model ID was deprecated by Cloudflare on May 30, 2026; do not restore it.
+- The browser calls only the same-origin `/api/chat` endpoint.
+- The Workers AI binding is server-side; no API key is embedded in browser JavaScript.
+- Input length and conversation history are bounded. Cross-origin requests are rejected when an Origin header is present.
+- The assistant is grounded in the supplied portfolio and instructed not to invent experience.
+- Chat transcripts are not persisted.
+- Configure Cloudflare rate limiting/WAF rules for `/api/chat` and monitor Workers AI usage before public launch.
+
+Workers AI inference runs on Cloudflare and may incur usage charges. Check your Cloudflare account's current Workers AI pricing and limits before enabling it publicly.
