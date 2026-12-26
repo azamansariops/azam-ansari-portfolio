@@ -778,3 +778,77 @@ img, svg, video, canvas { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .reveal-on-scroll, .tilt-card, .portrait-code-card { animation: none !important; transition: none !important; }
 }
+
+
+
+/* Performance pass: reduce paint-heavy effects during scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-grid,
+  .glow,
+  .hero-console,
+  .ticker div,
+  .portrait-code-card,
+  .portrait-orbit,
+  .profile-card,
+  .pipe-node.active,
+  .stage-detail {
+    animation: none !important;
+  }
+}
+.ambient-grid {
+  background-attachment: scroll;
+}
+.glow {
+  display: none !important;
+  filter: none !important;
+}
+.topbar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 18px rgba(0,0,0,.10);
+}
+.hero-console,
+.architecture-shell,
+.incident-board {
+  box-shadow: 0 14px 38px rgba(0,0,0,.22);
+}
+.ecosystem-card,
+.security-card,
+.career-body,
+.credential,
+.skill-groups > div {
+  box-shadow: 0 8px 22px rgba(0,0,0,.10);
+}
+.ecosystem-card:hover,
+.security-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0,0,0,.16);
+}
+.pipe-node:hover,
+.pipe-node.active {
+  transform: none;
+  box-shadow: 0 8px 20px rgba(66,175,105,.10);
+}
+.stage-detail {
+  animation: none !important;
+  filter: none !important;
+}
+.reveal,
+.reveal-on-scroll,
+.reveal-on-scroll.reveal-left,
+.reveal-on-scroll.reveal-right,
+.reveal-on-scroll.reveal-scale {
+  filter: none !important;
+  transition: opacity .18s ease !important;
+}
+@media (max-width: 900px) {
+  .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -24,7 +24,7 @@ function playProfile(){
  run();profileTimer=setInterval(run,2600);
 }
 document.querySelector('#replay')?.addEventListener('click',playProfile);
-playProfile();
+/* The architecture walkthrough now runs only when the visitor selects Replay. */
 const incidents={
 detect:{phase:'DETECTION',title:'Establish impact before touching the system.',copy:'Confirm the alert, affected service, region, customer impact and start time. Compare service-level indicators with recent deployments and infrastructure changes.',cmd:'kubectl get pods -A\\nkubectl get events -A --sort-by=.lastTimestamp\\nkubectl top nodes',guard:'Do not restart pods blindly. Preserve evidence and establish scope first.'},
 triage:{phase:'TECHNICAL TRIAGE',title:'Isolate the failing layer.',copy:'Check application health, pod state, node pressure, service endpoints, DNS, network policy, IAM and dependent services. Follow the request path and compare healthy versus unhealthy workloads.',cmd:'kubectl describe pod <pod> -n <namespace>\\nkubectl logs <pod> -n <namespace> --previous\\nkubectl get svc,endpoints -n <namespace>\\ndf -h && free -m && top',guard:'Use read-only diagnostics first. Capture events, logs and resource signals before making changes.'},
@@ -33,36 +33,6 @@ root:{phase:'ROOT CAUSE ANALYSIS',title:'Separate the trigger from contributing 
 prevent:{phase:'PREVENT RECURRENCE',title:'Turn the incident into an engineering improvement.',copy:'Track corrective actions with owners and due dates. Add regression tests, actionable alerts, safer rollout checks, infrastructure fixes and runbook updates. Review whether the same failure mode exists elsewhere.',cmd:'terraform plan\\nkubectl diff -f ./manifests/\\ngit diff --check\\n# Add regression checks and alert validation',guard:'A postmortem is not complete until preventive actions are tracked and verified.'}
 };
 const incidentButtons=[...document.querySelectorAll('.incident-step')];function setIncident(key){const d=incidents[key];if(!d)return;incidentButtons.forEach(b=>b.classList.toggle('active',b.dataset.incident===key));document.querySelector('#incident-phase').textContent='PHASE '+String(incidentButtons.findIndex(b=>b.dataset.incident===key)+1).padStart(2,'0')+' / '+d.phase;document.querySelector('#incident-title').textContent=d.title;document.querySelector('#incident-copy').textContent=d.copy;document.querySelector('#incident-command').textContent=d.cmd;document.querySelector('#incident-guardrail').textContent=d.guard;}incidentButtons.forEach(b=>b.addEventListener('click',()=>setIncident(b.dataset.incident)));document.querySelector('#copy-command')?.addEventListener('click',async()=>{const text=document.querySelector('#incident-command').textContent;const button=document.querySelector('#copy-command');try{await navigator.clipboard.writeText(text);button.textContent='Copied';setTimeout(()=>button.textContent='Copy commands',1500)}catch{button.textContent='Select commands';}});
-const revealTargets=[...document.querySelectorAll('.section,.ecosystem-card,.security-card,.career-item,.credential,.ops-principle,.architecture-shell')];
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target);}
-  }),{threshold:.1,rootMargin:'0px 0px -35px 0px'});
-  revealTargets.forEach((el,index)=>{
-    el.classList.add('reveal');
-    const siblings=[...el.parentElement.children].filter(node=>node.matches('.ecosystem-card,.security-card,.credential,.career-item'));
-    const siblingIndex=siblings.indexOf(el);
-    if(siblingIndex>=0) el.style.setProperty('--reveal-delay',`${Math.min(siblingIndex*100,300)}ms`);
-    if(el.classList.contains('career-item') || el.classList.contains('section')) el.classList.add(index%2?'from-right':'from-left');
-    io.observe(el);
-  });
-}else{revealTargets.forEach(el=>el.classList.add('visible'));}
-
-// Subtle pointer tilt: disabled on touch devices and for reduced-motion users.
-const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-  document.querySelectorAll('.ecosystem-card,.security-card').forEach(card=>{
-    card.addEventListener('pointermove',event=>{
-      const rect=card.getBoundingClientRect();
-      const x=(event.clientX-rect.left)/rect.width-.5;
-      const y=(event.clientY-rect.top)/rect.height-.5;
-      card.style.transform=`perspective(700px) rotateY(${x*4}deg) rotateX(${-y*4}deg) translateY(-5px)`;
-    });
-    card.addEventListener('pointerleave',()=>{card.style.transform='';});
-  });
-}
-
-
 // Keep the top reading indicator synchronized with page scroll.
 const updatePageProgress = () => {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -107,43 +77,5 @@ window.addEventListener('resize', updatePageProgress);
     revealTargets.forEach(el => revealObserver.observe(el));
   }
 
-  // Pointer-following ambient light on desktop.
-  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    let pointerFrame = 0;
-    window.addEventListener('pointermove', event => {
-      if (pointerFrame) return;
-      pointerFrame = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
-        document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
-        pointerFrame = 0;
-      });
-    }, { passive: true });
 
-    // Subtle 3D card tilt, reset cleanly when the pointer leaves.
-    document.querySelectorAll(
-      '.ecosystem-card, .security-card, .career-card, .credential-card, .contact-card, .architecture-shell, .incident-board'
-    ).forEach(card => {
-      card.classList.add('tilt-card');
-      card.addEventListener('pointermove', event => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        const rotateY = (x - .5) * 4;
-        const rotateX = (.5 - y) * 4;
-        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-
-    // Small magnetic response for primary calls to action.
-    document.querySelectorAll('.btn-primary, .nav-contact').forEach(button => {
-      button.addEventListener('pointermove', event => {
-        const rect = button.getBoundingClientRect();
-        const dx = (event.clientX - rect.left - rect.width / 2) * .07;
-        const dy = (event.clientY - rect.top - rect.height / 2) * .10;
-        button.style.translate = `${dx}px ${dy}px`;
-      });
-      button.addEventListener('pointerleave', () => { button.style.translate = ''; });
-    });
-  }
 })();
