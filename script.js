@@ -1,3 +1,39 @@
+
+/* Accessible theme preference: saved choice wins, otherwise follow the OS. */
+(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const stored = (() => {
+    try { return localStorage.getItem('azam-portfolio-theme'); }
+    catch { return null; }
+  })();
+  const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = stored === 'light' || stored === 'dark' ? stored : (systemDark ? 'dark' : 'light');
+
+  const applyTheme = (theme, persist = false) => {
+    root.dataset.theme = theme;
+    const isDark = theme === 'dark';
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      const icon = toggle.querySelector('.theme-toggle-icon');
+      const label = toggle.querySelector('.theme-toggle-label');
+      if (icon) icon.textContent = isDark ? '☀' : '☾';
+      if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
+    }
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1220' : '#ffffff');
+    if (persist) {
+      try { localStorage.setItem('azam-portfolio-theme', theme); } catch {}
+    }
+  };
+
+  applyTheme(initialTheme);
+  toggle?.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  });
+})();
+
 const menu=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');}));document.querySelector('#year').textContent=new Date().getFullYear();
 const stageData={
 source:{name:'PROFILE',title:'Azam Ansari | Senior Associate DevOps Engineer',copy:'I bring 7+ years of experience across cloud infrastructure, DevOps, platform operations and security. At Synechron, I support enterprise GCP environments and global engineering teams across AMER, EMEA and APAC.',tags:['Synechron','7+ years','AMER · EMEA · APAC']},
